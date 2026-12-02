@@ -1,3 +1,20 @@
+# BPIC-17 datasets, large logs and local simulation outputs
+*.xes
+*.csv
+*.parquet
+*.zip
+*.7z
+*.gz
+data/raw/
+data/processed/
+data/output/
+outputs/
+results/
+
+# Keep empty placeholder folders in Git
+!src/.gitkeep
+!data/.gitkeep
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
