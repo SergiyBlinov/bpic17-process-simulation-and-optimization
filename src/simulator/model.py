@@ -142,7 +142,7 @@ class Resource:
     total_busy_time: float = 0.0 # Will be helpful for simulating work shifts
 
     @property
-    def is_busy(self) -> bool:
+    def is_busy(self) -> bool: # used by [1.3] [1.6] [1.7, 1.8]
         """Return True while the resource is assigned to an active task."""
         return self.current_task_id is not None
 
