@@ -10,7 +10,8 @@ from .model import(
     TaskInstance,
     Resource,
     SimulationStats,
-    get_activity_category
+    get_activity_category,
+    Transition
 )
 
 __all__ = [
@@ -23,5 +24,6 @@ __all__ = [
     "TaskInstance", # simulated activity (current workstate)
     "Resource",
     "SimulationStats", # KPIs
-    "get_activity_category"
+    "get_activity_category",
+    "Transition"
 ]

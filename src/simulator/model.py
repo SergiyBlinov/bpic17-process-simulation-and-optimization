@@ -36,7 +36,6 @@ class ActivityCategory(str, Enum):
     APPLICATION = "A"
     OFFER = "O"
     WORKFLOW = "W"
-    OTHER = "OTHER"
 
 
 def get_activity_category(activity_name: str) -> ActivityCategory:
@@ -47,7 +46,6 @@ def get_activity_category(activity_name: str) -> ActivityCategory:
         return ActivityCategory.OFFER
     if activity_name.startswith("W_"):
         return ActivityCategory.WORKFLOW
-    return ActivityCategory.OTHER
 
 
 @dataclass(order=True, slots=True)
@@ -73,8 +71,7 @@ class Case:
     marking: Any = None
     completion_time: datetime | None = None
     active_task_ids: set[str] = field(default_factory=set)
-    completed_activities: list[str] = field(default_factory=list)
-    offer_count: int = 0
+    # TODO: process cases with many parallel offers. offer_counts?
 
     @property
     def is_completed(self) -> bool:
@@ -127,10 +124,13 @@ class Resource:
 
     resource_id: str
     name: str | None = None
-    roles: set[str] = field(default_factory=set)
+
+    # Static fields (defined before simulation will start):
     eligible_activities: set[str] = field(default_factory=set)
+
+    # Dynamic fields (change by engine during simulation):
     current_task_id: str | None = None
-    total_busy_time: timedelta = field(default_factory=lambda: timedelta(0))
+    total_busy_time: timedelta = field(default_factory=lambda: timedelta(0)) # Will be helpful for simulating work shifts
 
     @property
     def is_busy(self) -> bool:
@@ -141,6 +141,7 @@ class Resource:
 @dataclass(slots=True)
 class EventRecord:
     """Single output event log record compatible with CSV and XES export."""
+    # TODO: is this class needed to be here or better to have it as separate file?
 
     case_id: str
     activity: str
@@ -171,7 +172,7 @@ class EventRecord:
 @dataclass(slots=True)
 class SimulationStats:
     """Summary KPIs collected across one simulation run (post-warmup)."""
-
+    # all in question (?)
     total_cases_started: int = 0
     total_cases_completed: int = 0
     total_tasks_completed: int = 0
@@ -179,3 +180,11 @@ class SimulationStats:
     mean_waiting_time_seconds: float = 0.0
     mean_processing_time_seconds: float = 0.0
     resource_utilization: dict[str, float] = field(default_factory=dict)
+
+@dataclass(frozen=True, slots=True)
+class Transition:
+
+    transition_id: str
+    activity: str | None = None
+    is_silent: bool = False
+    requires_resources: bool = True # in question (?)
