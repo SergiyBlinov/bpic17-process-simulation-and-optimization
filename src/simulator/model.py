@@ -47,12 +47,21 @@ def get_activity_category(activity_name: str) -> ActivityCategory:
     if activity_name.startswith("W_"):
         return ActivityCategory.WORKFLOW
 
+def sim_time_to_datetime(start_time: datetime, sim_seconds: float) -> datetime:
+    """Convert simulation clock seconds (float) to an absolute datetime."""
+    return start_time + timedelta(seconds=sim_seconds)
+
+
+def datetime_to_sim_time(start_time: datetime, dt: datetime) -> float:
+    """Convert an absolute datetime to simulation clock seconds (float)."""
+    return (dt - start_time).total_seconds()
+
 
 @dataclass(order=True, slots=True)
 class SimEvent:
     """Priority-queue event ordered strictly by timestamp, then sequence_id."""
 
-    timestamp: datetime
+    timestamp: float
     sequence_id: int
     event_type: EventType = field(compare=False)
     case_id: str | None = field(default=None, compare=False)
@@ -66,10 +75,10 @@ class Case:
     """Active or completed loan application case flowing through the process."""
 
     case_id: str
-    arrival_time: datetime
+    arrival_time: float
     attributes: dict[str, Any] = field(default_factory=dict)
     marking: Any = None
-    completion_time: datetime | None = None
+    completion_time: float | None = None
     active_task_ids: set[str] = field(default_factory=set)
     # TODO: process cases with many parallel offers. offer_counts?
 
@@ -79,7 +88,7 @@ class Case:
         return self.completion_time is not None
 
     @property
-    def cycle_time(self) -> timedelta | None:
+    def cycle_time(self) -> float | None:
         """Return total elapsed time from case arrival to completion, if completed."""
         if self.completion_time is None:
             return None
@@ -95,12 +104,12 @@ class TaskInstance:
     activity: str
     transition_id: str | None = None
     requires_resource: bool = True
-    scheduled_at: datetime | None = None
-    started_at: datetime | None = None
-    completed_at: datetime | None = None
+    scheduled_at: float | None = None
+    started_at: float | None = None
+    completed_at: float | None = None
     assigned_resource_id: str | None = None
-    planned_duration: timedelta | None = None
-    remaining_duration: timedelta | None = None
+    planned_duration: float | None = None
+    remaining_duration: float | None = None
     attributes: dict[str, Any] = field(default_factory=dict)
 
     @property
@@ -111,7 +120,7 @@ class TaskInstance:
         return self.started_at - self.scheduled_at
 
     @property
-    def processing_time(self) -> timedelta | None:
+    def processing_time(self) -> float | None:
         """Return total wall-clock execution duration from start to completion."""
         if self.started_at is None or self.completed_at is None:
             return None
@@ -130,7 +139,7 @@ class Resource:
 
     # Dynamic fields (change by engine during simulation):
     current_task_id: str | None = None
-    total_busy_time: timedelta = field(default_factory=lambda: timedelta(0)) # Will be helpful for simulating work shifts
+    total_busy_time: float = 0.0 # Will be helpful for simulating work shifts
 
     @property
     def is_busy(self) -> bool:

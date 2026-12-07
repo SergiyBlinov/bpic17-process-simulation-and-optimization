@@ -11,7 +11,9 @@ from .model import(
     Resource,
     SimulationStats,
     get_activity_category,
-    Transition
+    Transition,
+    sim_time_to_datetime,
+    datetime_to_sim_time
 )
 
 __all__ = [
@@ -25,5 +27,7 @@ __all__ = [
     "Resource",
     "SimulationStats", # KPIs
     "get_activity_category",
-    "Transition"
+    "Transition",
+    "sim_time_to_datetime",
+    "datetime_to_sim_time"
 ]

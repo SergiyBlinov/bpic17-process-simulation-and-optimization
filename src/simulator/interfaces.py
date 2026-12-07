@@ -9,7 +9,7 @@ from .model import Case, Transition, TaskInstance, Resource
 class ArrivalModel(Protocol):
     """Contract for 1.2: Case arrival times and initial case attributes."""
 
-    def next_arrival(self, current_time: datetime) -> None:
+    def next_arrival(self, current_time: float) -> tuple[float, dict[str, Any]] | None:
         """Return (arrival_timestamp, case_attributes) after current_time, or None to stop."""
         ...
 
@@ -47,7 +47,7 @@ class BranchingModel(Protocol):
         self,
         case: Case,
         enabled: list[Transition],
-        current_time: datetime,
+        current_time: float,
     ) -> Transition:
         """Select one transition to trigger from the currently enabled candidates."""
         ...
@@ -57,7 +57,7 @@ class BranchingModel(Protocol):
         self,
         case: Case,
         activity: str,
-        current_time: datetime,
+        current_time: float,
     ) -> dict[str, Any]:
         """Sample dynamic event attributes for activity (and optionally update case state - case.attributes)."""
         ...
