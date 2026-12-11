@@ -1,4 +1,18 @@
-"""Interfaces (contracts) connecting the DES engine (1.1) with modules 1.2-1.8"""
+"""Interfaces (contracts) connecting the DES engine (1.1) with modules 1.2-1.8
+
+Execution order inside the simulation engine for each case:
+1. ArrivalModel (1.2): generates the next case arrival time and initial attributes.
+2. ProcessModel (1.4): provides initial marking, enabled transitions, and two-phase
+   marking updates (consume on start/commit, produce on completion).
+3. BranchingModel (1.5): selects which enabled transition fires next and samples any
+   dynamic event/case attributes for that step.
+4. ResourcePermissions (1.7): filters resources authorized to perform the task.
+5. ResourceAvailability (1.6): checks whether an eligible resource is currently on shift
+   and computes shift boundaries / next available timestamps(scheduler`s decision for TASK_COMPLETE or TASK_SUSPEND)
+6. ResourceAllocator (1.8): picks an available resource for a task (or a waiting task
+   when a resource becomes free).
+7. ProcessingTimeModel (1.3): samples the active processing duration for the task.
+"""
 
 from datetime import datetime, timedelta
 from typing import Any, Protocol, runtime_checkable
@@ -79,6 +93,26 @@ class ResourceAvailability(Protocol):
         ...
 
 @runtime_checkable
+class ResourcePermissions(Protocol):
+    """Contract for 1.7: Authorization rules mapping tasks to eligible resources."""
+
+    def get_permitted_resource(self, task: TaskInstance, case: Case) -> list[Resource]:
+        """Return the subset of resources authorized to perform the given task."""
+        ...
+
+@runtime_checkable
+class ResourceAllocator(Protocol):
+    """Contract for 1.8: Policy matching waiting tasks with idle, available resources."""
+
+    def select_resource(self, task: TaskInstance, case: Case, current_time: float) -> Resource | None:
+        """Pick one resource from available resources for task, or None to keep queued."""
+        ...
+
+    def select_task(self, waiting_tasks: list[TaskInstance], task: TaskInstance, case: Case, current_time: float) -> TaskInstance | None:
+        """Pick one waiting task when resource becomes free, or None to stay idle."""
+        ...
+
+@runtime_checkable
 class ProcessingTimeModel(Protocol):
     """Contract for [1.3]: Activity processing duration sampling (excluding queue wait)."""
     # used by [1.1]
@@ -92,7 +126,3 @@ class ProcessingTimeModel(Protocol):
     ) -> float:
         """Sample the active work duration in seconds required to complete task."""
         ...
-
-
-    
-
