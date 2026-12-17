@@ -124,5 +124,9 @@ class ProcessingTimeModel(Protocol):
         resource: Resource | None,
         current_time: float,
     ) -> float:
-        """Sample the active work duration in seconds required to complete task."""
+        """Sample the active work duration in seconds required to complete task.
+
+        Silent transitions must be passed with task.activity None or "" (they get 0).
+        Every other activity name must match BPIC17 exactly, or a ValueError is raised.
+        """
         ...
