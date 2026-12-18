@@ -4,7 +4,7 @@ This is the implementation of section 1.6 Resource availability Task.
 
 AUTHOR: Milena Fernanda Rivera Hernández
 OBJECTIVE: Build a model that simulates resource availabilities.
-VERSION DATE: 11/12/2026
+VERSION DATE: 18/12/2026
 """
 #-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_
 # Imports
