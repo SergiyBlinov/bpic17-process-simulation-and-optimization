@@ -4,7 +4,7 @@ This is the implementation of section 1.6 Resource availability Task.
 
 AUTHOR: Milena Fernanda Rivera Hernández
 OBJECTIVE: Build a model that simulates resource availabilities.
-VERSION DATE: 18/12/2026
+VERSION DATE: 19/12/2026
 """
 #-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_
 # Imports
@@ -198,9 +198,10 @@ class CalendarResourceAvailability(ResourceAvailability):
 
     def _load_advanced_calendar(self, calendar: pd.DataFrame | str | Path | dict[str, Any]) -> None:
         """
-        Parses the 'advanced' calendar: the stage 2 pools of the cluster-based sampling. Each (resource, day_class)
-        pool holds a few representative days (cluster medoids) with their weight (cluster size). The calendar of a
-        concrete date is not stored: it is drawn lazily and cached by _advanced_day.
+        Parses the 'advanced' calendar: the stage 2 pools (cluster medoids weighted by cluster size, or all training
+        days with weight 1 when direct sampling is used, as in the final configuration). Each (resource, day_class)
+        pool holds the candidate days with their weight. The calendar of a concrete date is not stored: it is drawn 
+        lazily and cached by _advanced_day.
         -------
         Params:
             - calendar (pd.DataFrame | str | Path | dict[str, Any]): Pool table or CSV path with columns 'resource', 'day_class', 'record_id', 'weight', 'start' and 'end'. An unavailable day is one row with empty start/end. Intervals may end at '24:00:00'.

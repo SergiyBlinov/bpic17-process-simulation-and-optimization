@@ -6,7 +6,9 @@
 
 Requires `pandas` and `src.simulator.interfaces` (from the simulator repo).
 
-### **Usage Example**
+### **Usage Examples**
+
+In basic mode, system resources are detected from the Resource_Type column of the calendar, so the always_available argument is not needed.
 
 ```python
 from datetime import date, datetime
