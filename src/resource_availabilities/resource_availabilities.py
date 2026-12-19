@@ -370,7 +370,16 @@ class CalendarResourceAvailability(ResourceAvailability):
         return datetime.combine(d, time(0, 0, 0), tzinfo=tz) + timedelta(seconds=seconds)
 
     def _advanced_is_available(self, res_id: str, timestamp: datetime) -> bool:
-        """is_available for the advanced mode (see is_available)."""
+        """
+        Determines whether a resource is available at the exact given timestamp in advanced mode (see is_available).
+        -------
+        Params:
+            - res_id (str): Identifier of the resource to query.
+            - timestamp (datetime): Timestamp at which availability is checked.
+        -------
+        Return:
+            - bool: True if the resource is always available or timestamp falls inside one of its available intervals of that day (start inclusive, end exclusive), False otherwise.
+        """
         if res_id in self._always_available:
             return True
         self._advanced_check(res_id)
@@ -378,7 +387,20 @@ class CalendarResourceAvailability(ResourceAvailability):
         return any(s <= sec < e for s, e in self._advanced_day(res_id, timestamp.date()))
 
     def _advanced_next_available(self, res_id: str, timestamp: datetime, lookahead_days: int = 60) -> datetime:
-        """next_available_time for the advanced mode (see next_available_time). Looks up to lookahead_days ahead."""
+        """
+        Finds the earliest moment at or after the given timestamp at which the resource is available in advanced mode (see next_available_time).
+        -------
+        Params:
+            - res_id (str): Identifier of the resource to query.
+            - timestamp (datetime): Timestamp from which the search starts.
+            - lookahead_days (int): Maximum number of days after the day of timestamp that are searched. Defaults to 60.
+        -------
+        Return:
+            - datetime: timestamp itself if the resource is already available (or always available), otherwise the start of its next available interval, in the timezone of timestamp.
+        -------
+        Raises:
+            - RuntimeError: If the resource has no available interval within lookahead_days.
+        """
         if res_id in self._always_available:
             return timestamp
         self._advanced_check(res_id)
@@ -397,7 +419,18 @@ class CalendarResourceAvailability(ResourceAvailability):
         raise RuntimeError(f"Could not resolve next available time for resource '{res_id}' within {lookahead_days} days.")
 
     def _advanced_shift_end(self, res_id: str, timestamp: datetime, max_days: int = 14) -> datetime | None:
-        """shift_end_after for the advanced mode (see shift_end_after). A shift that reaches midnight and continues at 00:00 of the next day is followed (up to max_days days)."""
+        """
+        Finds the end of the shift that contains the given timestamp in advanced mode (see shift_end_after).
+        A shift that reaches midnight and continues at 00:00 of the next day is followed across days, up to max_days days.
+        -------
+        Params:
+            - res_id (str): Identifier of the resource to query.
+            - timestamp (datetime): Timestamp that must fall inside one of the resource's available intervals.
+            - max_days (int): Maximum number of consecutive days followed when the shift continues across midnight. Defaults to 14.
+        -------
+        Return:
+            - datetime | None: End of the shift, in the timezone of timestamp. None if the resource is always available (no shift end) or is not on shift at timestamp.
+        """        
         if res_id in self._always_available:
             return None
         self._advanced_check(res_id)
@@ -508,5 +541,3 @@ class CalendarResourceAvailability(ResourceAvailability):
                 return self._combine_tz(timestamp, end_t)
 
         return None
-
-
