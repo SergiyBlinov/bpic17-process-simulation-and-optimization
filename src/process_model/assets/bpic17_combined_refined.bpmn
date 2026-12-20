@@ -1,0 +1,1416 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_BPIC17_Combined_Refined" targetNamespace="http://bpmn.io/schema/bpmn" exporter="bpic17-simulator-builder" exporterVersion="1.1">
+  <bpmn:process id="Process_BPIC17_Combined_Refined" isExecutable="false">
+    <bpmn:startEvent id="start" name="start">
+      <bpmn:outgoing>flow_001_start_to_t_create_app</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="t_create_app" name="A_Create Application">
+      <bpmn:incoming>flow_001_start_to_t_create_app</bpmn:incoming>
+      <bpmn:outgoing>flow_002_t_create_app_to_gw_sub_split</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="gw_sub_split" gatewayDirection="Diverging">
+      <bpmn:incoming>flow_002_t_create_app_to_gw_sub_split</bpmn:incoming>
+      <bpmn:outgoing>flow_003_gw_sub_split_to_gw_sub_join</bpmn:outgoing>
+      <bpmn:outgoing>flow_004_gw_sub_split_to_t_submitted</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="t_submitted" name="A_Submitted">
+      <bpmn:incoming>flow_004_gw_sub_split_to_t_submitted</bpmn:incoming>
+      <bpmn:outgoing>flow_005_t_submitted_to_gw_leads_join</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="gw_leads_join" gatewayDirection="Converging">
+      <bpmn:incoming>flow_005_t_submitted_to_gw_leads_join</bpmn:incoming>
+      <bpmn:incoming>flow_008_gw_leads_split_to_gw_leads_join</bpmn:incoming>
+      <bpmn:outgoing>flow_006_gw_leads_join_to_t_handle_leads</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="t_handle_leads" name="W_Handle leads">
+      <bpmn:incoming>flow_006_gw_leads_join_to_t_handle_leads</bpmn:incoming>
+      <bpmn:outgoing>flow_007_t_handle_leads_to_gw_leads_split</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="gw_leads_split" gatewayDirection="Diverging">
+      <bpmn:incoming>flow_007_t_handle_leads_to_gw_leads_split</bpmn:incoming>
+      <bpmn:outgoing>flow_008_gw_leads_split_to_gw_leads_join</bpmn:outgoing>
+      <bpmn:outgoing>flow_009_gw_leads_split_to_gw_sub_join</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="gw_sub_join" gatewayDirection="Converging">
+      <bpmn:incoming>flow_003_gw_sub_split_to_gw_sub_join</bpmn:incoming>
+      <bpmn:incoming>flow_009_gw_leads_split_to_gw_sub_join</bpmn:incoming>
+      <bpmn:outgoing>flow_010_gw_sub_join_to_gw_concept_and_split</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:parallelGateway id="gw_concept_and_split" gatewayDirection="Diverging">
+      <bpmn:incoming>flow_010_gw_sub_join_to_gw_concept_and_split</bpmn:incoming>
+      <bpmn:outgoing>flow_011_gw_concept_and_split_to_gw_comp_skip_split</bpmn:outgoing>
+      <bpmn:outgoing>flow_019_gw_concept_and_split_to_t_concept</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:exclusiveGateway id="gw_comp_skip_split" gatewayDirection="Diverging">
+      <bpmn:incoming>flow_011_gw_concept_and_split_to_gw_comp_skip_split</bpmn:incoming>
+      <bpmn:outgoing>flow_012_gw_comp_skip_split_to_gw_comp_skip_join</bpmn:outgoing>
+      <bpmn:outgoing>flow_013_gw_comp_skip_split_to_gw_comp_join</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="gw_comp_join" gatewayDirection="Converging">
+      <bpmn:incoming>flow_013_gw_comp_skip_split_to_gw_comp_join</bpmn:incoming>
+      <bpmn:incoming>flow_016_gw_comp_split_to_gw_comp_join</bpmn:incoming>
+      <bpmn:outgoing>flow_014_gw_comp_join_to_t_complete_app</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="t_complete_app" name="W_Complete application">
+      <bpmn:incoming>flow_014_gw_comp_join_to_t_complete_app</bpmn:incoming>
+      <bpmn:outgoing>flow_015_t_complete_app_to_gw_comp_split</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="gw_comp_split" gatewayDirection="Diverging">
+      <bpmn:incoming>flow_015_t_complete_app_to_gw_comp_split</bpmn:incoming>
+      <bpmn:outgoing>flow_016_gw_comp_split_to_gw_comp_join</bpmn:outgoing>
+      <bpmn:outgoing>flow_017_gw_comp_split_to_gw_comp_skip_join</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="gw_comp_skip_join" gatewayDirection="Converging">
+      <bpmn:incoming>flow_012_gw_comp_skip_split_to_gw_comp_skip_join</bpmn:incoming>
+      <bpmn:incoming>flow_017_gw_comp_split_to_gw_comp_skip_join</bpmn:incoming>
+      <bpmn:outgoing>flow_018_gw_comp_skip_join_to_gw_concept_and_join</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="t_concept" name="A_Concept">
+      <bpmn:incoming>flow_019_gw_concept_and_split_to_t_concept</bpmn:incoming>
+      <bpmn:outgoing>flow_020_t_concept_to_gw_concept_and_join</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:parallelGateway id="gw_concept_and_join" gatewayDirection="Converging">
+      <bpmn:incoming>flow_018_gw_comp_skip_join_to_gw_concept_and_join</bpmn:incoming>
+      <bpmn:incoming>flow_020_t_concept_to_gw_concept_and_join</bpmn:incoming>
+      <bpmn:outgoing>flow_021_gw_concept_and_join_to_t_accepted</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:task id="t_accepted" name="A_Accepted">
+      <bpmn:incoming>flow_021_gw_concept_and_join_to_t_accepted</bpmn:incoming>
+      <bpmn:outgoing>flow_022_t_accepted_to_gw_offer_join</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="gw_offer_join" gatewayDirection="Mixed">
+      <bpmn:incoming>flow_022_t_accepted_to_gw_offer_join</bpmn:incoming>
+      <bpmn:incoming>flow_033_gw_batch_offer_split_to_gw_offer_join</bpmn:incoming>
+      <bpmn:incoming>flow_049_gw_off_canc_join_to_gw_offer_join</bpmn:incoming>
+      <bpmn:outgoing>flow_023_gw_offer_join_to_t_create_offer_1</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="t_create_offer_1" name="O_Create Offer">
+      <bpmn:incoming>flow_023_gw_offer_join_to_t_create_offer_1</bpmn:incoming>
+      <bpmn:outgoing>flow_024_t_create_offer_1_to_t_created_1</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="t_created_1" name="O_Created">
+      <bpmn:incoming>flow_024_t_create_offer_1_to_t_created_1</bpmn:incoming>
+      <bpmn:outgoing>flow_025_t_created_1_to_gw_sent_split</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="gw_sent_split" gatewayDirection="Diverging">
+      <bpmn:incoming>flow_025_t_created_1_to_gw_sent_split</bpmn:incoming>
+      <bpmn:outgoing>flow_026_gw_sent_split_to_gw_sent_loop_join</bpmn:outgoing>
+      <bpmn:outgoing>flow_031_gw_sent_split_to_gw_sent_join</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="gw_sent_loop_join" gatewayDirection="Converging">
+      <bpmn:incoming>flow_026_gw_sent_split_to_gw_sent_loop_join</bpmn:incoming>
+      <bpmn:incoming>flow_029_gw_sent_loop_split_to_gw_sent_loop_join</bpmn:incoming>
+      <bpmn:outgoing>flow_027_gw_sent_loop_join_to_t_sent_1</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="t_sent_1" name="O_Sent (mail and online)">
+      <bpmn:incoming>flow_027_gw_sent_loop_join_to_t_sent_1</bpmn:incoming>
+      <bpmn:outgoing>flow_028_t_sent_1_to_gw_sent_loop_split</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="gw_sent_loop_split" gatewayDirection="Diverging">
+      <bpmn:incoming>flow_028_t_sent_1_to_gw_sent_loop_split</bpmn:incoming>
+      <bpmn:outgoing>flow_029_gw_sent_loop_split_to_gw_sent_loop_join</bpmn:outgoing>
+      <bpmn:outgoing>flow_030_gw_sent_loop_split_to_gw_sent_join</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="gw_sent_join" gatewayDirection="Converging">
+      <bpmn:incoming>flow_030_gw_sent_loop_split_to_gw_sent_join</bpmn:incoming>
+      <bpmn:incoming>flow_031_gw_sent_split_to_gw_sent_join</bpmn:incoming>
+      <bpmn:outgoing>flow_032_gw_sent_join_to_gw_batch_offer_split</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="gw_batch_offer_split" gatewayDirection="Diverging">
+      <bpmn:incoming>flow_032_gw_sent_join_to_gw_batch_offer_split</bpmn:incoming>
+      <bpmn:outgoing>flow_033_gw_batch_offer_split_to_gw_offer_join</bpmn:outgoing>
+      <bpmn:outgoing>flow_034_gw_batch_offer_split_to_gw_call_join</bpmn:outgoing>
+      <bpmn:outgoing>flow_035_gw_batch_offer_split_to_gw_early_cancel_join</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="gw_call_join" gatewayDirection="Converging">
+      <bpmn:incoming>flow_034_gw_batch_offer_split_to_gw_call_join</bpmn:incoming>
+      <bpmn:incoming>flow_038_gw_call_split_to_gw_call_join</bpmn:incoming>
+      <bpmn:outgoing>flow_036_gw_call_join_to_t_call_offers</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="t_call_offers" name="W_Call after offers">
+      <bpmn:incoming>flow_036_gw_call_join_to_t_call_offers</bpmn:incoming>
+      <bpmn:outgoing>flow_037_t_call_offers_to_gw_call_split</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="gw_call_split" gatewayDirection="Diverging">
+      <bpmn:incoming>flow_037_t_call_offers_to_gw_call_split</bpmn:incoming>
+      <bpmn:outgoing>flow_038_gw_call_split_to_gw_call_join</bpmn:outgoing>
+      <bpmn:outgoing>flow_039_gw_call_split_to_t_complete</bpmn:outgoing>
+      <bpmn:outgoing>flow_040_gw_call_split_to_gw_post_call_branch</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="t_complete" name="A_Complete">
+      <bpmn:incoming>flow_039_gw_call_split_to_t_complete</bpmn:incoming>
+      <bpmn:outgoing>flow_050_t_complete_to_gw_skip_val_split</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="gw_post_call_branch" gatewayDirection="Diverging">
+      <bpmn:incoming>flow_040_gw_call_split_to_gw_post_call_branch</bpmn:incoming>
+      <bpmn:outgoing>flow_041_gw_post_call_branch_to_gw_early_cancel_join</bpmn:outgoing>
+      <bpmn:outgoing>flow_042_gw_post_call_branch_to_gw_off_canc_skip_split</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="gw_early_cancel_join" gatewayDirection="Converging">
+      <bpmn:incoming>flow_035_gw_batch_offer_split_to_gw_early_cancel_join</bpmn:incoming>
+      <bpmn:incoming>flow_041_gw_post_call_branch_to_gw_early_cancel_join</bpmn:incoming>
+      <bpmn:outgoing>flow_051_gw_early_cancel_join_to_gw_cancel_bypass_join</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="gw_off_canc_skip_split" gatewayDirection="Diverging">
+      <bpmn:incoming>flow_042_gw_post_call_branch_to_gw_off_canc_skip_split</bpmn:incoming>
+      <bpmn:outgoing>flow_043_gw_off_canc_skip_split_to_gw_off_canc_join</bpmn:outgoing>
+      <bpmn:outgoing>flow_044_gw_off_canc_skip_split_to_gw_off_canc_loop_join</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="gw_off_canc_loop_join" gatewayDirection="Converging">
+      <bpmn:incoming>flow_044_gw_off_canc_skip_split_to_gw_off_canc_loop_join</bpmn:incoming>
+      <bpmn:incoming>flow_047_gw_off_canc_loop_split_to_gw_off_canc_loop_join</bpmn:incoming>
+      <bpmn:outgoing>flow_045_gw_off_canc_loop_join_to_t_cancelled_off</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="t_cancelled_off" name="O_Cancelled">
+      <bpmn:incoming>flow_045_gw_off_canc_loop_join_to_t_cancelled_off</bpmn:incoming>
+      <bpmn:outgoing>flow_046_t_cancelled_off_to_gw_off_canc_loop_split</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="gw_off_canc_loop_split" gatewayDirection="Diverging">
+      <bpmn:incoming>flow_046_t_cancelled_off_to_gw_off_canc_loop_split</bpmn:incoming>
+      <bpmn:outgoing>flow_047_gw_off_canc_loop_split_to_gw_off_canc_loop_join</bpmn:outgoing>
+      <bpmn:outgoing>flow_048_gw_off_canc_loop_split_to_gw_off_canc_join</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="gw_off_canc_join" gatewayDirection="Converging">
+      <bpmn:incoming>flow_043_gw_off_canc_skip_split_to_gw_off_canc_join</bpmn:incoming>
+      <bpmn:incoming>flow_048_gw_off_canc_loop_split_to_gw_off_canc_join</bpmn:incoming>
+      <bpmn:outgoing>flow_049_gw_off_canc_join_to_gw_offer_join</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="gw_skip_val_split" gatewayDirection="Diverging">
+      <bpmn:incoming>flow_050_t_complete_to_gw_skip_val_split</bpmn:incoming>
+      <bpmn:outgoing>flow_052_gw_skip_val_split_to_gw_cancel_bypass_join</bpmn:outgoing>
+      <bpmn:outgoing>flow_053_gw_skip_val_split_to_gw_val_join</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="gw_cancel_bypass_join" gatewayDirection="Converging">
+      <bpmn:incoming>flow_051_gw_early_cancel_join_to_gw_cancel_bypass_join</bpmn:incoming>
+      <bpmn:incoming>flow_052_gw_skip_val_split_to_gw_cancel_bypass_join</bpmn:incoming>
+      <bpmn:outgoing>flow_093_gw_cancel_bypass_join_to_gw_cancel_entry_join</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="gw_val_join" gatewayDirection="Converging">
+      <bpmn:incoming>flow_053_gw_skip_val_split_to_gw_val_join</bpmn:incoming>
+      <bpmn:incoming>flow_089_gw_reoffer_join_to_gw_val_join</bpmn:incoming>
+      <bpmn:outgoing>flow_054_gw_val_join_to_t_validate_app</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="t_validate_app" name="W_Validate application">
+      <bpmn:incoming>flow_054_gw_val_join_to_t_validate_app</bpmn:incoming>
+      <bpmn:outgoing>flow_055_t_validate_app_to_t_validating</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="t_validating" name="A_Validating">
+      <bpmn:incoming>flow_055_t_validate_app_to_t_validating</bpmn:incoming>
+      <bpmn:outgoing>flow_056_t_validating_to_gw_ret_skip_split</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="gw_ret_skip_split" gatewayDirection="Diverging">
+      <bpmn:incoming>flow_056_t_validating_to_gw_ret_skip_split</bpmn:incoming>
+      <bpmn:outgoing>flow_057_gw_ret_skip_split_to_gw_ret_join</bpmn:outgoing>
+      <bpmn:outgoing>flow_058_gw_ret_skip_split_to_gw_ret_loop_join</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="gw_ret_loop_join" gatewayDirection="Converging">
+      <bpmn:incoming>flow_058_gw_ret_skip_split_to_gw_ret_loop_join</bpmn:incoming>
+      <bpmn:incoming>flow_061_gw_ret_loop_split_to_gw_ret_loop_join</bpmn:incoming>
+      <bpmn:outgoing>flow_059_gw_ret_loop_join_to_t_returned_1</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="t_returned_1" name="O_Returned">
+      <bpmn:incoming>flow_059_gw_ret_loop_join_to_t_returned_1</bpmn:incoming>
+      <bpmn:outgoing>flow_060_t_returned_1_to_gw_ret_loop_split</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="gw_ret_loop_split" gatewayDirection="Diverging">
+      <bpmn:incoming>flow_060_t_returned_1_to_gw_ret_loop_split</bpmn:incoming>
+      <bpmn:outgoing>flow_061_gw_ret_loop_split_to_gw_ret_loop_join</bpmn:outgoing>
+      <bpmn:outgoing>flow_062_gw_ret_loop_split_to_gw_ret_join</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="gw_ret_join" gatewayDirection="Converging">
+      <bpmn:incoming>flow_057_gw_ret_skip_split_to_gw_ret_join</bpmn:incoming>
+      <bpmn:incoming>flow_062_gw_ret_loop_split_to_gw_ret_join</bpmn:incoming>
+      <bpmn:outgoing>flow_063_gw_ret_join_to_gw_val_branch_split</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="gw_val_branch_split" gatewayDirection="Diverging">
+      <bpmn:incoming>flow_063_gw_ret_join_to_gw_val_branch_split</bpmn:incoming>
+      <bpmn:outgoing>flow_064_gw_val_branch_split_to_gw_inc_loop_join</bpmn:outgoing>
+      <bpmn:outgoing>flow_090_gw_val_branch_split_to_gw_pre_outcome_join</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="gw_inc_loop_join" gatewayDirection="Converging">
+      <bpmn:incoming>flow_064_gw_val_branch_split_to_gw_inc_loop_join</bpmn:incoming>
+      <bpmn:incoming>flow_068_gw_inc_after_split_to_gw_inc_loop_join</bpmn:incoming>
+      <bpmn:outgoing>flow_065_gw_inc_loop_join_to_t_call_incomplete</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="t_call_incomplete" name="W_Call incomplete files">
+      <bpmn:incoming>flow_065_gw_inc_loop_join_to_t_call_incomplete</bpmn:incoming>
+      <bpmn:outgoing>flow_066_t_call_incomplete_to_t_incomplete</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="t_incomplete" name="A_Incomplete">
+      <bpmn:incoming>flow_066_t_call_incomplete_to_t_incomplete</bpmn:incoming>
+      <bpmn:outgoing>flow_067_t_incomplete_to_gw_inc_after_split</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="gw_inc_after_split" gatewayDirection="Diverging">
+      <bpmn:incoming>flow_067_t_incomplete_to_gw_inc_after_split</bpmn:incoming>
+      <bpmn:outgoing>flow_068_gw_inc_after_split_to_gw_inc_loop_join</bpmn:outgoing>
+      <bpmn:outgoing>flow_069_gw_inc_after_split_to_gw_reoffer_split</bpmn:outgoing>
+      <bpmn:outgoing>flow_091_gw_inc_after_split_to_gw_pre_outcome_join</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="gw_reoffer_split" gatewayDirection="Diverging">
+      <bpmn:incoming>flow_069_gw_inc_after_split_to_gw_reoffer_split</bpmn:incoming>
+      <bpmn:outgoing>flow_070_gw_reoffer_split_to_gw_reoffer_join</bpmn:outgoing>
+      <bpmn:outgoing>flow_071_gw_reoffer_split_to_gw_reoff_canc_skip_split</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="gw_reoff_canc_skip_split" gatewayDirection="Diverging">
+      <bpmn:incoming>flow_071_gw_reoffer_split_to_gw_reoff_canc_skip_split</bpmn:incoming>
+      <bpmn:outgoing>flow_072_gw_reoff_canc_skip_split_to_gw_reoff_canc_join</bpmn:outgoing>
+      <bpmn:outgoing>flow_073_gw_reoff_canc_skip_split_to_gw_reoff_canc_loop_join</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="gw_reoff_canc_loop_join" gatewayDirection="Converging">
+      <bpmn:incoming>flow_073_gw_reoff_canc_skip_split_to_gw_reoff_canc_loop_join</bpmn:incoming>
+      <bpmn:incoming>flow_076_gw_reoff_canc_loop_split_to_gw_reoff_canc_loop_join</bpmn:incoming>
+      <bpmn:outgoing>flow_074_gw_reoff_canc_loop_join_to_t_cancelled_reoff</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="t_cancelled_reoff" name="O_Cancelled">
+      <bpmn:incoming>flow_074_gw_reoff_canc_loop_join_to_t_cancelled_reoff</bpmn:incoming>
+      <bpmn:outgoing>flow_075_t_cancelled_reoff_to_gw_reoff_canc_loop_split</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="gw_reoff_canc_loop_split" gatewayDirection="Diverging">
+      <bpmn:incoming>flow_075_t_cancelled_reoff_to_gw_reoff_canc_loop_split</bpmn:incoming>
+      <bpmn:outgoing>flow_076_gw_reoff_canc_loop_split_to_gw_reoff_canc_loop_join</bpmn:outgoing>
+      <bpmn:outgoing>flow_077_gw_reoff_canc_loop_split_to_gw_reoff_canc_join</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="gw_reoff_canc_join" gatewayDirection="Converging">
+      <bpmn:incoming>flow_072_gw_reoff_canc_skip_split_to_gw_reoff_canc_join</bpmn:incoming>
+      <bpmn:incoming>flow_077_gw_reoff_canc_loop_split_to_gw_reoff_canc_join</bpmn:incoming>
+      <bpmn:outgoing>flow_078_gw_reoff_canc_join_to_t_create_offer_2</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="t_create_offer_2" name="O_Create Offer">
+      <bpmn:incoming>flow_078_gw_reoff_canc_join_to_t_create_offer_2</bpmn:incoming>
+      <bpmn:outgoing>flow_079_t_create_offer_2_to_t_created_2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="t_created_2" name="O_Created">
+      <bpmn:incoming>flow_079_t_create_offer_2_to_t_created_2</bpmn:incoming>
+      <bpmn:outgoing>flow_080_t_created_2_to_gw_reoff_sent_split</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="gw_reoff_sent_split" gatewayDirection="Diverging">
+      <bpmn:incoming>flow_080_t_created_2_to_gw_reoff_sent_split</bpmn:incoming>
+      <bpmn:outgoing>flow_081_gw_reoff_sent_split_to_gw_reoff_sent_join</bpmn:outgoing>
+      <bpmn:outgoing>flow_082_gw_reoff_sent_split_to_t_sent_2</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="t_sent_2" name="O_Sent (mail and online)">
+      <bpmn:incoming>flow_082_gw_reoff_sent_split_to_t_sent_2</bpmn:incoming>
+      <bpmn:outgoing>flow_083_t_sent_2_to_gw_reoff_sent_join</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="gw_reoff_sent_join" gatewayDirection="Converging">
+      <bpmn:incoming>flow_081_gw_reoff_sent_split_to_gw_reoff_sent_join</bpmn:incoming>
+      <bpmn:incoming>flow_083_t_sent_2_to_gw_reoff_sent_join</bpmn:incoming>
+      <bpmn:outgoing>flow_084_gw_reoff_sent_join_to_gw_reoff_ret_split</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="gw_reoff_ret_split" gatewayDirection="Diverging">
+      <bpmn:incoming>flow_084_gw_reoff_sent_join_to_gw_reoff_ret_split</bpmn:incoming>
+      <bpmn:outgoing>flow_085_gw_reoff_ret_split_to_gw_reoff_ret_join</bpmn:outgoing>
+      <bpmn:outgoing>flow_086_gw_reoff_ret_split_to_t_returned_2</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="t_returned_2" name="O_Returned">
+      <bpmn:incoming>flow_086_gw_reoff_ret_split_to_t_returned_2</bpmn:incoming>
+      <bpmn:outgoing>flow_087_t_returned_2_to_gw_reoff_ret_join</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="gw_reoff_ret_join" gatewayDirection="Converging">
+      <bpmn:incoming>flow_085_gw_reoff_ret_split_to_gw_reoff_ret_join</bpmn:incoming>
+      <bpmn:incoming>flow_087_t_returned_2_to_gw_reoff_ret_join</bpmn:incoming>
+      <bpmn:outgoing>flow_088_gw_reoff_ret_join_to_gw_reoffer_join</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="gw_reoffer_join" gatewayDirection="Converging">
+      <bpmn:incoming>flow_070_gw_reoffer_split_to_gw_reoffer_join</bpmn:incoming>
+      <bpmn:incoming>flow_088_gw_reoff_ret_join_to_gw_reoffer_join</bpmn:incoming>
+      <bpmn:outgoing>flow_089_gw_reoffer_join_to_gw_val_join</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="gw_pre_outcome_join" gatewayDirection="Converging">
+      <bpmn:incoming>flow_090_gw_val_branch_split_to_gw_pre_outcome_join</bpmn:incoming>
+      <bpmn:incoming>flow_091_gw_inc_after_split_to_gw_pre_outcome_join</bpmn:incoming>
+      <bpmn:outgoing>flow_092_gw_pre_outcome_join_to_gw_outcome_split</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="gw_outcome_split" gatewayDirection="Diverging">
+      <bpmn:incoming>flow_092_gw_pre_outcome_join_to_gw_outcome_split</bpmn:incoming>
+      <bpmn:outgoing>flow_094_gw_outcome_split_to_gw_cancel_entry_join</bpmn:outgoing>
+      <bpmn:outgoing>flow_106_gw_outcome_split_to_t_o_accepted</bpmn:outgoing>
+      <bpmn:outgoing>flow_115_gw_outcome_split_to_t_a_denied</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="gw_cancel_entry_join" gatewayDirection="Converging">
+      <bpmn:incoming>flow_093_gw_cancel_bypass_join_to_gw_cancel_entry_join</bpmn:incoming>
+      <bpmn:incoming>flow_094_gw_outcome_split_to_gw_cancel_entry_join</bpmn:incoming>
+      <bpmn:outgoing>flow_095_gw_cancel_entry_join_to_gw_cancel_and_split</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:parallelGateway id="gw_cancel_and_split" gatewayDirection="Diverging">
+      <bpmn:incoming>flow_095_gw_cancel_entry_join_to_gw_cancel_and_split</bpmn:incoming>
+      <bpmn:outgoing>flow_096_gw_cancel_and_split_to_gw_end_canc1_skip_split</bpmn:outgoing>
+      <bpmn:outgoing>flow_104_gw_cancel_and_split_to_t_a_cancelled</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:exclusiveGateway id="gw_end_canc1_skip_split" gatewayDirection="Diverging">
+      <bpmn:incoming>flow_096_gw_cancel_and_split_to_gw_end_canc1_skip_split</bpmn:incoming>
+      <bpmn:outgoing>flow_097_gw_end_canc1_skip_split_to_gw_end_canc1_join</bpmn:outgoing>
+      <bpmn:outgoing>flow_098_gw_end_canc1_skip_split_to_gw_end_canc1_loop_join</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="gw_end_canc1_loop_join" gatewayDirection="Converging">
+      <bpmn:incoming>flow_098_gw_end_canc1_skip_split_to_gw_end_canc1_loop_join</bpmn:incoming>
+      <bpmn:incoming>flow_101_gw_end_canc1_loop_split_to_gw_end_canc1_loop_join</bpmn:incoming>
+      <bpmn:outgoing>flow_099_gw_end_canc1_loop_join_to_t_cancelled_end1</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="t_cancelled_end1" name="O_Cancelled">
+      <bpmn:incoming>flow_099_gw_end_canc1_loop_join_to_t_cancelled_end1</bpmn:incoming>
+      <bpmn:outgoing>flow_100_t_cancelled_end1_to_gw_end_canc1_loop_split</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="gw_end_canc1_loop_split" gatewayDirection="Diverging">
+      <bpmn:incoming>flow_100_t_cancelled_end1_to_gw_end_canc1_loop_split</bpmn:incoming>
+      <bpmn:outgoing>flow_101_gw_end_canc1_loop_split_to_gw_end_canc1_loop_join</bpmn:outgoing>
+      <bpmn:outgoing>flow_102_gw_end_canc1_loop_split_to_gw_end_canc1_join</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="gw_end_canc1_join" gatewayDirection="Converging">
+      <bpmn:incoming>flow_097_gw_end_canc1_skip_split_to_gw_end_canc1_join</bpmn:incoming>
+      <bpmn:incoming>flow_102_gw_end_canc1_loop_split_to_gw_end_canc1_join</bpmn:incoming>
+      <bpmn:outgoing>flow_103_gw_end_canc1_join_to_gw_cancel_and_join</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="t_a_cancelled" name="A_Cancelled">
+      <bpmn:incoming>flow_104_gw_cancel_and_split_to_t_a_cancelled</bpmn:incoming>
+      <bpmn:outgoing>flow_105_t_a_cancelled_to_gw_cancel_and_join</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:parallelGateway id="gw_cancel_and_join" gatewayDirection="Converging">
+      <bpmn:incoming>flow_103_gw_end_canc1_join_to_gw_cancel_and_join</bpmn:incoming>
+      <bpmn:incoming>flow_105_t_a_cancelled_to_gw_cancel_and_join</bpmn:incoming>
+      <bpmn:outgoing>flow_120_gw_cancel_and_join_to_gw_end_join</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:task id="t_o_accepted" name="O_Accepted">
+      <bpmn:incoming>flow_106_gw_outcome_split_to_t_o_accepted</bpmn:incoming>
+      <bpmn:outgoing>flow_107_t_o_accepted_to_t_a_pending</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="t_a_pending" name="A_Pending">
+      <bpmn:incoming>flow_107_t_o_accepted_to_t_a_pending</bpmn:incoming>
+      <bpmn:outgoing>flow_108_t_a_pending_to_gw_end_canc2_skip_split</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="gw_end_canc2_skip_split" gatewayDirection="Diverging">
+      <bpmn:incoming>flow_108_t_a_pending_to_gw_end_canc2_skip_split</bpmn:incoming>
+      <bpmn:outgoing>flow_109_gw_end_canc2_skip_split_to_gw_end_canc2_join</bpmn:outgoing>
+      <bpmn:outgoing>flow_110_gw_end_canc2_skip_split_to_gw_end_canc2_loop_join</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="gw_end_canc2_loop_join" gatewayDirection="Converging">
+      <bpmn:incoming>flow_110_gw_end_canc2_skip_split_to_gw_end_canc2_loop_join</bpmn:incoming>
+      <bpmn:incoming>flow_113_gw_end_canc2_loop_split_to_gw_end_canc2_loop_join</bpmn:incoming>
+      <bpmn:outgoing>flow_111_gw_end_canc2_loop_join_to_t_cancelled_end2</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="t_cancelled_end2" name="O_Cancelled">
+      <bpmn:incoming>flow_111_gw_end_canc2_loop_join_to_t_cancelled_end2</bpmn:incoming>
+      <bpmn:outgoing>flow_112_t_cancelled_end2_to_gw_end_canc2_loop_split</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="gw_end_canc2_loop_split" gatewayDirection="Diverging">
+      <bpmn:incoming>flow_112_t_cancelled_end2_to_gw_end_canc2_loop_split</bpmn:incoming>
+      <bpmn:outgoing>flow_113_gw_end_canc2_loop_split_to_gw_end_canc2_loop_join</bpmn:outgoing>
+      <bpmn:outgoing>flow_114_gw_end_canc2_loop_split_to_gw_end_canc2_join</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="gw_end_canc2_join" gatewayDirection="Converging">
+      <bpmn:incoming>flow_109_gw_end_canc2_skip_split_to_gw_end_canc2_join</bpmn:incoming>
+      <bpmn:incoming>flow_114_gw_end_canc2_loop_split_to_gw_end_canc2_join</bpmn:incoming>
+      <bpmn:outgoing>flow_121_gw_end_canc2_join_to_gw_end_join</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="t_a_denied" name="A_Denied">
+      <bpmn:incoming>flow_115_gw_outcome_split_to_t_a_denied</bpmn:incoming>
+      <bpmn:outgoing>flow_116_t_a_denied_to_gw_refused_join</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="gw_refused_join" gatewayDirection="Converging">
+      <bpmn:incoming>flow_116_t_a_denied_to_gw_refused_join</bpmn:incoming>
+      <bpmn:incoming>flow_119_gw_refused_split_to_gw_refused_join</bpmn:incoming>
+      <bpmn:outgoing>flow_117_gw_refused_join_to_t_o_refused</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="t_o_refused" name="O_Refused">
+      <bpmn:incoming>flow_117_gw_refused_join_to_t_o_refused</bpmn:incoming>
+      <bpmn:outgoing>flow_118_t_o_refused_to_gw_refused_split</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="gw_refused_split" gatewayDirection="Diverging">
+      <bpmn:incoming>flow_118_t_o_refused_to_gw_refused_split</bpmn:incoming>
+      <bpmn:outgoing>flow_119_gw_refused_split_to_gw_refused_join</bpmn:outgoing>
+      <bpmn:outgoing>flow_122_gw_refused_split_to_gw_end_join</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="gw_end_join" gatewayDirection="Converging">
+      <bpmn:incoming>flow_120_gw_cancel_and_join_to_gw_end_join</bpmn:incoming>
+      <bpmn:incoming>flow_121_gw_end_canc2_join_to_gw_end_join</bpmn:incoming>
+      <bpmn:incoming>flow_122_gw_refused_split_to_gw_end_join</bpmn:incoming>
+      <bpmn:outgoing>flow_123_gw_end_join_to_end</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="end" name="end">
+      <bpmn:incoming>flow_123_gw_end_join_to_end</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="flow_001_start_to_t_create_app" sourceRef="start" targetRef="t_create_app" />
+    <bpmn:sequenceFlow id="flow_002_t_create_app_to_gw_sub_split" sourceRef="t_create_app" targetRef="gw_sub_split" />
+    <bpmn:sequenceFlow id="flow_003_gw_sub_split_to_gw_sub_join" sourceRef="gw_sub_split" targetRef="gw_sub_join" />
+    <bpmn:sequenceFlow id="flow_004_gw_sub_split_to_t_submitted" sourceRef="gw_sub_split" targetRef="t_submitted" />
+    <bpmn:sequenceFlow id="flow_005_t_submitted_to_gw_leads_join" sourceRef="t_submitted" targetRef="gw_leads_join" />
+    <bpmn:sequenceFlow id="flow_006_gw_leads_join_to_t_handle_leads" sourceRef="gw_leads_join" targetRef="t_handle_leads" />
+    <bpmn:sequenceFlow id="flow_007_t_handle_leads_to_gw_leads_split" sourceRef="t_handle_leads" targetRef="gw_leads_split" />
+    <bpmn:sequenceFlow id="flow_008_gw_leads_split_to_gw_leads_join" sourceRef="gw_leads_split" targetRef="gw_leads_join" />
+    <bpmn:sequenceFlow id="flow_009_gw_leads_split_to_gw_sub_join" sourceRef="gw_leads_split" targetRef="gw_sub_join" />
+    <bpmn:sequenceFlow id="flow_010_gw_sub_join_to_gw_concept_and_split" sourceRef="gw_sub_join" targetRef="gw_concept_and_split" />
+    <bpmn:sequenceFlow id="flow_011_gw_concept_and_split_to_gw_comp_skip_split" sourceRef="gw_concept_and_split" targetRef="gw_comp_skip_split" />
+    <bpmn:sequenceFlow id="flow_012_gw_comp_skip_split_to_gw_comp_skip_join" sourceRef="gw_comp_skip_split" targetRef="gw_comp_skip_join" />
+    <bpmn:sequenceFlow id="flow_013_gw_comp_skip_split_to_gw_comp_join" sourceRef="gw_comp_skip_split" targetRef="gw_comp_join" />
+    <bpmn:sequenceFlow id="flow_014_gw_comp_join_to_t_complete_app" sourceRef="gw_comp_join" targetRef="t_complete_app" />
+    <bpmn:sequenceFlow id="flow_015_t_complete_app_to_gw_comp_split" sourceRef="t_complete_app" targetRef="gw_comp_split" />
+    <bpmn:sequenceFlow id="flow_016_gw_comp_split_to_gw_comp_join" sourceRef="gw_comp_split" targetRef="gw_comp_join" />
+    <bpmn:sequenceFlow id="flow_017_gw_comp_split_to_gw_comp_skip_join" sourceRef="gw_comp_split" targetRef="gw_comp_skip_join" />
+    <bpmn:sequenceFlow id="flow_018_gw_comp_skip_join_to_gw_concept_and_join" sourceRef="gw_comp_skip_join" targetRef="gw_concept_and_join" />
+    <bpmn:sequenceFlow id="flow_019_gw_concept_and_split_to_t_concept" sourceRef="gw_concept_and_split" targetRef="t_concept" />
+    <bpmn:sequenceFlow id="flow_020_t_concept_to_gw_concept_and_join" sourceRef="t_concept" targetRef="gw_concept_and_join" />
+    <bpmn:sequenceFlow id="flow_021_gw_concept_and_join_to_t_accepted" sourceRef="gw_concept_and_join" targetRef="t_accepted" />
+    <bpmn:sequenceFlow id="flow_022_t_accepted_to_gw_offer_join" sourceRef="t_accepted" targetRef="gw_offer_join" />
+    <bpmn:sequenceFlow id="flow_023_gw_offer_join_to_t_create_offer_1" sourceRef="gw_offer_join" targetRef="t_create_offer_1" />
+    <bpmn:sequenceFlow id="flow_024_t_create_offer_1_to_t_created_1" sourceRef="t_create_offer_1" targetRef="t_created_1" />
+    <bpmn:sequenceFlow id="flow_025_t_created_1_to_gw_sent_split" sourceRef="t_created_1" targetRef="gw_sent_split" />
+    <bpmn:sequenceFlow id="flow_026_gw_sent_split_to_gw_sent_loop_join" sourceRef="gw_sent_split" targetRef="gw_sent_loop_join" />
+    <bpmn:sequenceFlow id="flow_027_gw_sent_loop_join_to_t_sent_1" sourceRef="gw_sent_loop_join" targetRef="t_sent_1" />
+    <bpmn:sequenceFlow id="flow_028_t_sent_1_to_gw_sent_loop_split" sourceRef="t_sent_1" targetRef="gw_sent_loop_split" />
+    <bpmn:sequenceFlow id="flow_029_gw_sent_loop_split_to_gw_sent_loop_join" sourceRef="gw_sent_loop_split" targetRef="gw_sent_loop_join" />
+    <bpmn:sequenceFlow id="flow_030_gw_sent_loop_split_to_gw_sent_join" sourceRef="gw_sent_loop_split" targetRef="gw_sent_join" />
+    <bpmn:sequenceFlow id="flow_031_gw_sent_split_to_gw_sent_join" sourceRef="gw_sent_split" targetRef="gw_sent_join" />
+    <bpmn:sequenceFlow id="flow_032_gw_sent_join_to_gw_batch_offer_split" sourceRef="gw_sent_join" targetRef="gw_batch_offer_split" />
+    <bpmn:sequenceFlow id="flow_033_gw_batch_offer_split_to_gw_offer_join" sourceRef="gw_batch_offer_split" targetRef="gw_offer_join" />
+    <bpmn:sequenceFlow id="flow_034_gw_batch_offer_split_to_gw_call_join" sourceRef="gw_batch_offer_split" targetRef="gw_call_join" />
+    <bpmn:sequenceFlow id="flow_035_gw_batch_offer_split_to_gw_early_cancel_join" sourceRef="gw_batch_offer_split" targetRef="gw_early_cancel_join" />
+    <bpmn:sequenceFlow id="flow_036_gw_call_join_to_t_call_offers" sourceRef="gw_call_join" targetRef="t_call_offers" />
+    <bpmn:sequenceFlow id="flow_037_t_call_offers_to_gw_call_split" sourceRef="t_call_offers" targetRef="gw_call_split" />
+    <bpmn:sequenceFlow id="flow_038_gw_call_split_to_gw_call_join" sourceRef="gw_call_split" targetRef="gw_call_join" />
+    <bpmn:sequenceFlow id="flow_039_gw_call_split_to_t_complete" sourceRef="gw_call_split" targetRef="t_complete" />
+    <bpmn:sequenceFlow id="flow_040_gw_call_split_to_gw_post_call_branch" sourceRef="gw_call_split" targetRef="gw_post_call_branch" />
+    <bpmn:sequenceFlow id="flow_041_gw_post_call_branch_to_gw_early_cancel_join" sourceRef="gw_post_call_branch" targetRef="gw_early_cancel_join" />
+    <bpmn:sequenceFlow id="flow_042_gw_post_call_branch_to_gw_off_canc_skip_split" sourceRef="gw_post_call_branch" targetRef="gw_off_canc_skip_split" />
+    <bpmn:sequenceFlow id="flow_043_gw_off_canc_skip_split_to_gw_off_canc_join" sourceRef="gw_off_canc_skip_split" targetRef="gw_off_canc_join" />
+    <bpmn:sequenceFlow id="flow_044_gw_off_canc_skip_split_to_gw_off_canc_loop_join" sourceRef="gw_off_canc_skip_split" targetRef="gw_off_canc_loop_join" />
+    <bpmn:sequenceFlow id="flow_045_gw_off_canc_loop_join_to_t_cancelled_off" sourceRef="gw_off_canc_loop_join" targetRef="t_cancelled_off" />
+    <bpmn:sequenceFlow id="flow_046_t_cancelled_off_to_gw_off_canc_loop_split" sourceRef="t_cancelled_off" targetRef="gw_off_canc_loop_split" />
+    <bpmn:sequenceFlow id="flow_047_gw_off_canc_loop_split_to_gw_off_canc_loop_join" sourceRef="gw_off_canc_loop_split" targetRef="gw_off_canc_loop_join" />
+    <bpmn:sequenceFlow id="flow_048_gw_off_canc_loop_split_to_gw_off_canc_join" sourceRef="gw_off_canc_loop_split" targetRef="gw_off_canc_join" />
+    <bpmn:sequenceFlow id="flow_049_gw_off_canc_join_to_gw_offer_join" sourceRef="gw_off_canc_join" targetRef="gw_offer_join" />
+    <bpmn:sequenceFlow id="flow_050_t_complete_to_gw_skip_val_split" sourceRef="t_complete" targetRef="gw_skip_val_split" />
+    <bpmn:sequenceFlow id="flow_051_gw_early_cancel_join_to_gw_cancel_bypass_join" sourceRef="gw_early_cancel_join" targetRef="gw_cancel_bypass_join" />
+    <bpmn:sequenceFlow id="flow_052_gw_skip_val_split_to_gw_cancel_bypass_join" sourceRef="gw_skip_val_split" targetRef="gw_cancel_bypass_join" />
+    <bpmn:sequenceFlow id="flow_053_gw_skip_val_split_to_gw_val_join" sourceRef="gw_skip_val_split" targetRef="gw_val_join" />
+    <bpmn:sequenceFlow id="flow_054_gw_val_join_to_t_validate_app" sourceRef="gw_val_join" targetRef="t_validate_app" />
+    <bpmn:sequenceFlow id="flow_055_t_validate_app_to_t_validating" sourceRef="t_validate_app" targetRef="t_validating" />
+    <bpmn:sequenceFlow id="flow_056_t_validating_to_gw_ret_skip_split" sourceRef="t_validating" targetRef="gw_ret_skip_split" />
+    <bpmn:sequenceFlow id="flow_057_gw_ret_skip_split_to_gw_ret_join" sourceRef="gw_ret_skip_split" targetRef="gw_ret_join" />
+    <bpmn:sequenceFlow id="flow_058_gw_ret_skip_split_to_gw_ret_loop_join" sourceRef="gw_ret_skip_split" targetRef="gw_ret_loop_join" />
+    <bpmn:sequenceFlow id="flow_059_gw_ret_loop_join_to_t_returned_1" sourceRef="gw_ret_loop_join" targetRef="t_returned_1" />
+    <bpmn:sequenceFlow id="flow_060_t_returned_1_to_gw_ret_loop_split" sourceRef="t_returned_1" targetRef="gw_ret_loop_split" />
+    <bpmn:sequenceFlow id="flow_061_gw_ret_loop_split_to_gw_ret_loop_join" sourceRef="gw_ret_loop_split" targetRef="gw_ret_loop_join" />
+    <bpmn:sequenceFlow id="flow_062_gw_ret_loop_split_to_gw_ret_join" sourceRef="gw_ret_loop_split" targetRef="gw_ret_join" />
+    <bpmn:sequenceFlow id="flow_063_gw_ret_join_to_gw_val_branch_split" sourceRef="gw_ret_join" targetRef="gw_val_branch_split" />
+    <bpmn:sequenceFlow id="flow_064_gw_val_branch_split_to_gw_inc_loop_join" sourceRef="gw_val_branch_split" targetRef="gw_inc_loop_join" />
+    <bpmn:sequenceFlow id="flow_065_gw_inc_loop_join_to_t_call_incomplete" sourceRef="gw_inc_loop_join" targetRef="t_call_incomplete" />
+    <bpmn:sequenceFlow id="flow_066_t_call_incomplete_to_t_incomplete" sourceRef="t_call_incomplete" targetRef="t_incomplete" />
+    <bpmn:sequenceFlow id="flow_067_t_incomplete_to_gw_inc_after_split" sourceRef="t_incomplete" targetRef="gw_inc_after_split" />
+    <bpmn:sequenceFlow id="flow_068_gw_inc_after_split_to_gw_inc_loop_join" sourceRef="gw_inc_after_split" targetRef="gw_inc_loop_join" />
+    <bpmn:sequenceFlow id="flow_069_gw_inc_after_split_to_gw_reoffer_split" sourceRef="gw_inc_after_split" targetRef="gw_reoffer_split" />
+    <bpmn:sequenceFlow id="flow_070_gw_reoffer_split_to_gw_reoffer_join" sourceRef="gw_reoffer_split" targetRef="gw_reoffer_join" />
+    <bpmn:sequenceFlow id="flow_071_gw_reoffer_split_to_gw_reoff_canc_skip_split" sourceRef="gw_reoffer_split" targetRef="gw_reoff_canc_skip_split" />
+    <bpmn:sequenceFlow id="flow_072_gw_reoff_canc_skip_split_to_gw_reoff_canc_join" sourceRef="gw_reoff_canc_skip_split" targetRef="gw_reoff_canc_join" />
+    <bpmn:sequenceFlow id="flow_073_gw_reoff_canc_skip_split_to_gw_reoff_canc_loop_join" sourceRef="gw_reoff_canc_skip_split" targetRef="gw_reoff_canc_loop_join" />
+    <bpmn:sequenceFlow id="flow_074_gw_reoff_canc_loop_join_to_t_cancelled_reoff" sourceRef="gw_reoff_canc_loop_join" targetRef="t_cancelled_reoff" />
+    <bpmn:sequenceFlow id="flow_075_t_cancelled_reoff_to_gw_reoff_canc_loop_split" sourceRef="t_cancelled_reoff" targetRef="gw_reoff_canc_loop_split" />
+    <bpmn:sequenceFlow id="flow_076_gw_reoff_canc_loop_split_to_gw_reoff_canc_loop_join" sourceRef="gw_reoff_canc_loop_split" targetRef="gw_reoff_canc_loop_join" />
+    <bpmn:sequenceFlow id="flow_077_gw_reoff_canc_loop_split_to_gw_reoff_canc_join" sourceRef="gw_reoff_canc_loop_split" targetRef="gw_reoff_canc_join" />
+    <bpmn:sequenceFlow id="flow_078_gw_reoff_canc_join_to_t_create_offer_2" sourceRef="gw_reoff_canc_join" targetRef="t_create_offer_2" />
+    <bpmn:sequenceFlow id="flow_079_t_create_offer_2_to_t_created_2" sourceRef="t_create_offer_2" targetRef="t_created_2" />
+    <bpmn:sequenceFlow id="flow_080_t_created_2_to_gw_reoff_sent_split" sourceRef="t_created_2" targetRef="gw_reoff_sent_split" />
+    <bpmn:sequenceFlow id="flow_081_gw_reoff_sent_split_to_gw_reoff_sent_join" sourceRef="gw_reoff_sent_split" targetRef="gw_reoff_sent_join" />
+    <bpmn:sequenceFlow id="flow_082_gw_reoff_sent_split_to_t_sent_2" sourceRef="gw_reoff_sent_split" targetRef="t_sent_2" />
+    <bpmn:sequenceFlow id="flow_083_t_sent_2_to_gw_reoff_sent_join" sourceRef="t_sent_2" targetRef="gw_reoff_sent_join" />
+    <bpmn:sequenceFlow id="flow_084_gw_reoff_sent_join_to_gw_reoff_ret_split" sourceRef="gw_reoff_sent_join" targetRef="gw_reoff_ret_split" />
+    <bpmn:sequenceFlow id="flow_085_gw_reoff_ret_split_to_gw_reoff_ret_join" sourceRef="gw_reoff_ret_split" targetRef="gw_reoff_ret_join" />
+    <bpmn:sequenceFlow id="flow_086_gw_reoff_ret_split_to_t_returned_2" sourceRef="gw_reoff_ret_split" targetRef="t_returned_2" />
+    <bpmn:sequenceFlow id="flow_087_t_returned_2_to_gw_reoff_ret_join" sourceRef="t_returned_2" targetRef="gw_reoff_ret_join" />
+    <bpmn:sequenceFlow id="flow_088_gw_reoff_ret_join_to_gw_reoffer_join" sourceRef="gw_reoff_ret_join" targetRef="gw_reoffer_join" />
+    <bpmn:sequenceFlow id="flow_089_gw_reoffer_join_to_gw_val_join" sourceRef="gw_reoffer_join" targetRef="gw_val_join" />
+    <bpmn:sequenceFlow id="flow_090_gw_val_branch_split_to_gw_pre_outcome_join" sourceRef="gw_val_branch_split" targetRef="gw_pre_outcome_join" />
+    <bpmn:sequenceFlow id="flow_091_gw_inc_after_split_to_gw_pre_outcome_join" sourceRef="gw_inc_after_split" targetRef="gw_pre_outcome_join" />
+    <bpmn:sequenceFlow id="flow_092_gw_pre_outcome_join_to_gw_outcome_split" sourceRef="gw_pre_outcome_join" targetRef="gw_outcome_split" />
+    <bpmn:sequenceFlow id="flow_093_gw_cancel_bypass_join_to_gw_cancel_entry_join" sourceRef="gw_cancel_bypass_join" targetRef="gw_cancel_entry_join" />
+    <bpmn:sequenceFlow id="flow_094_gw_outcome_split_to_gw_cancel_entry_join" sourceRef="gw_outcome_split" targetRef="gw_cancel_entry_join" />
+    <bpmn:sequenceFlow id="flow_095_gw_cancel_entry_join_to_gw_cancel_and_split" sourceRef="gw_cancel_entry_join" targetRef="gw_cancel_and_split" />
+    <bpmn:sequenceFlow id="flow_096_gw_cancel_and_split_to_gw_end_canc1_skip_split" sourceRef="gw_cancel_and_split" targetRef="gw_end_canc1_skip_split" />
+    <bpmn:sequenceFlow id="flow_097_gw_end_canc1_skip_split_to_gw_end_canc1_join" sourceRef="gw_end_canc1_skip_split" targetRef="gw_end_canc1_join" />
+    <bpmn:sequenceFlow id="flow_098_gw_end_canc1_skip_split_to_gw_end_canc1_loop_join" sourceRef="gw_end_canc1_skip_split" targetRef="gw_end_canc1_loop_join" />
+    <bpmn:sequenceFlow id="flow_099_gw_end_canc1_loop_join_to_t_cancelled_end1" sourceRef="gw_end_canc1_loop_join" targetRef="t_cancelled_end1" />
+    <bpmn:sequenceFlow id="flow_100_t_cancelled_end1_to_gw_end_canc1_loop_split" sourceRef="t_cancelled_end1" targetRef="gw_end_canc1_loop_split" />
+    <bpmn:sequenceFlow id="flow_101_gw_end_canc1_loop_split_to_gw_end_canc1_loop_join" sourceRef="gw_end_canc1_loop_split" targetRef="gw_end_canc1_loop_join" />
+    <bpmn:sequenceFlow id="flow_102_gw_end_canc1_loop_split_to_gw_end_canc1_join" sourceRef="gw_end_canc1_loop_split" targetRef="gw_end_canc1_join" />
+    <bpmn:sequenceFlow id="flow_103_gw_end_canc1_join_to_gw_cancel_and_join" sourceRef="gw_end_canc1_join" targetRef="gw_cancel_and_join" />
+    <bpmn:sequenceFlow id="flow_104_gw_cancel_and_split_to_t_a_cancelled" sourceRef="gw_cancel_and_split" targetRef="t_a_cancelled" />
+    <bpmn:sequenceFlow id="flow_105_t_a_cancelled_to_gw_cancel_and_join" sourceRef="t_a_cancelled" targetRef="gw_cancel_and_join" />
+    <bpmn:sequenceFlow id="flow_106_gw_outcome_split_to_t_o_accepted" sourceRef="gw_outcome_split" targetRef="t_o_accepted" />
+    <bpmn:sequenceFlow id="flow_107_t_o_accepted_to_t_a_pending" sourceRef="t_o_accepted" targetRef="t_a_pending" />
+    <bpmn:sequenceFlow id="flow_108_t_a_pending_to_gw_end_canc2_skip_split" sourceRef="t_a_pending" targetRef="gw_end_canc2_skip_split" />
+    <bpmn:sequenceFlow id="flow_109_gw_end_canc2_skip_split_to_gw_end_canc2_join" sourceRef="gw_end_canc2_skip_split" targetRef="gw_end_canc2_join" />
+    <bpmn:sequenceFlow id="flow_110_gw_end_canc2_skip_split_to_gw_end_canc2_loop_join" sourceRef="gw_end_canc2_skip_split" targetRef="gw_end_canc2_loop_join" />
+    <bpmn:sequenceFlow id="flow_111_gw_end_canc2_loop_join_to_t_cancelled_end2" sourceRef="gw_end_canc2_loop_join" targetRef="t_cancelled_end2" />
+    <bpmn:sequenceFlow id="flow_112_t_cancelled_end2_to_gw_end_canc2_loop_split" sourceRef="t_cancelled_end2" targetRef="gw_end_canc2_loop_split" />
+    <bpmn:sequenceFlow id="flow_113_gw_end_canc2_loop_split_to_gw_end_canc2_loop_join" sourceRef="gw_end_canc2_loop_split" targetRef="gw_end_canc2_loop_join" />
+    <bpmn:sequenceFlow id="flow_114_gw_end_canc2_loop_split_to_gw_end_canc2_join" sourceRef="gw_end_canc2_loop_split" targetRef="gw_end_canc2_join" />
+    <bpmn:sequenceFlow id="flow_115_gw_outcome_split_to_t_a_denied" sourceRef="gw_outcome_split" targetRef="t_a_denied" />
+    <bpmn:sequenceFlow id="flow_116_t_a_denied_to_gw_refused_join" sourceRef="t_a_denied" targetRef="gw_refused_join" />
+    <bpmn:sequenceFlow id="flow_117_gw_refused_join_to_t_o_refused" sourceRef="gw_refused_join" targetRef="t_o_refused" />
+    <bpmn:sequenceFlow id="flow_118_t_o_refused_to_gw_refused_split" sourceRef="t_o_refused" targetRef="gw_refused_split" />
+    <bpmn:sequenceFlow id="flow_119_gw_refused_split_to_gw_refused_join" sourceRef="gw_refused_split" targetRef="gw_refused_join" />
+    <bpmn:sequenceFlow id="flow_120_gw_cancel_and_join_to_gw_end_join" sourceRef="gw_cancel_and_join" targetRef="gw_end_join" />
+    <bpmn:sequenceFlow id="flow_121_gw_end_canc2_join_to_gw_end_join" sourceRef="gw_end_canc2_join" targetRef="gw_end_join" />
+    <bpmn:sequenceFlow id="flow_122_gw_refused_split_to_gw_end_join" sourceRef="gw_refused_split" targetRef="gw_end_join" />
+    <bpmn:sequenceFlow id="flow_123_gw_end_join_to_end" sourceRef="gw_end_join" targetRef="end" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Process_BPIC17_Combined_Refined">
+      <bpmndi:BPMNShape id="Shape_start" bpmnElement="start">
+        <dc:Bounds x="52" y="242" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t_create_app" bpmnElement="t_create_app">
+        <dc:Bounds x="124" y="234" width="132" height="52" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw_sub_split" bpmnElement="gw_sub_split">
+        <dc:Bounds x="283" y="238" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t_submitted" bpmnElement="t_submitted">
+        <dc:Bounds x="354" y="301" width="112" height="48" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw_leads_join" bpmnElement="gw_leads_join">
+        <dc:Bounds x="488" y="303" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t_handle_leads" bpmnElement="t_handle_leads">
+        <dc:Bounds x="556" y="301" width="118" height="48" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw_leads_split" bpmnElement="gw_leads_split">
+        <dc:Bounds x="698" y="303" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw_sub_join" bpmnElement="gw_sub_join">
+        <dc:Bounds x="763" y="238" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw_concept_and_split" bpmnElement="gw_concept_and_split">
+        <dc:Bounds x="838" y="238" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw_comp_skip_split" bpmnElement="gw_comp_skip_split">
+        <dc:Bounds x="908" y="163" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw_comp_join" bpmnElement="gw_comp_join">
+        <dc:Bounds x="983" y="163" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t_complete_app" bpmnElement="t_complete_app">
+        <dc:Bounds x="1052" y="159" width="136" height="52" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw_comp_split" bpmnElement="gw_comp_split">
+        <dc:Bounds x="1213" y="163" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw_comp_skip_join" bpmnElement="gw_comp_skip_join">
+        <dc:Bounds x="1283" y="163" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t_concept" bpmnElement="t_concept">
+        <dc:Bounds x="1063" y="311" width="114" height="48" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw_concept_and_join" bpmnElement="gw_concept_and_join">
+        <dc:Bounds x="1353" y="238" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t_accepted" bpmnElement="t_accepted">
+        <dc:Bounds x="1429" y="236" width="112" height="48" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw_offer_join" bpmnElement="gw_offer_join">
+        <dc:Bounds x="1568" y="238" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t_create_offer_1" bpmnElement="t_create_offer_1">
+        <dc:Bounds x="1640" y="235" width="120" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t_created_1" bpmnElement="t_created_1">
+        <dc:Bounds x="1785" y="235" width="110" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw_sent_split" bpmnElement="gw_sent_split">
+        <dc:Bounds x="1923" y="238" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw_sent_loop_join" bpmnElement="gw_sent_loop_join">
+        <dc:Bounds x="1998" y="188" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t_sent_1" bpmnElement="t_sent_1">
+        <dc:Bounds x="2064" y="184" width="142" height="52" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw_sent_loop_split" bpmnElement="gw_sent_loop_split">
+        <dc:Bounds x="2228" y="188" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw_sent_join" bpmnElement="gw_sent_join">
+        <dc:Bounds x="2298" y="238" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw_batch_offer_split" bpmnElement="gw_batch_offer_split">
+        <dc:Bounds x="2378" y="238" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw_call_join" bpmnElement="gw_call_join">
+        <dc:Bounds x="2458" y="238" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t_call_offers" bpmnElement="t_call_offers">
+        <dc:Bounds x="2529" y="234" width="132" height="52" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw_call_split" bpmnElement="gw_call_split">
+        <dc:Bounds x="2688" y="238" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t_complete" bpmnElement="t_complete">
+        <dc:Bounds x="2772" y="235" width="116" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw_post_call_branch" bpmnElement="gw_post_call_branch">
+        <dc:Bounds x="2688" y="323" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw_early_cancel_join" bpmnElement="gw_early_cancel_join">
+        <dc:Bounds x="2853" y="368" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw_off_canc_skip_split" bpmnElement="gw_off_canc_skip_split">
+        <dc:Bounds x="2553" y="428" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw_off_canc_loop_join" bpmnElement="gw_off_canc_loop_join">
+        <dc:Bounds x="2458" y="468" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t_cancelled_off" bpmnElement="t_cancelled_off">
+        <dc:Bounds x="2315" y="467" width="110" height="46" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw_off_canc_loop_split" bpmnElement="gw_off_canc_loop_split">
+        <dc:Bounds x="2238" y="468" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw_off_canc_join" bpmnElement="gw_off_canc_join">
+        <dc:Bounds x="2158" y="428" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw_skip_val_split" bpmnElement="gw_skip_val_split">
+        <dc:Bounds x="2933" y="238" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw_cancel_bypass_join" bpmnElement="gw_cancel_bypass_join">
+        <dc:Bounds x="2933" y="108" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw_val_join" bpmnElement="gw_val_join">
+        <dc:Bounds x="3033" y="238" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t_validate_app" bpmnElement="t_validate_app">
+        <dc:Bounds x="3106" y="234" width="138" height="52" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t_validating" bpmnElement="t_validating">
+        <dc:Bounds x="3272" y="235" width="116" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw_ret_skip_split" bpmnElement="gw_ret_skip_split">
+        <dc:Bounds x="3418" y="238" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw_ret_loop_join" bpmnElement="gw_ret_loop_join">
+        <dc:Bounds x="3498" y="293" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t_returned_1" bpmnElement="t_returned_1">
+        <dc:Bounds x="3564" y="291" width="112" height="48" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw_ret_loop_split" bpmnElement="gw_ret_loop_split">
+        <dc:Bounds x="3698" y="293" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw_ret_join" bpmnElement="gw_ret_join">
+        <dc:Bounds x="3763" y="238" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw_val_branch_split" bpmnElement="gw_val_branch_split">
+        <dc:Bounds x="3843" y="238" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw_inc_loop_join" bpmnElement="gw_inc_loop_join">
+        <dc:Bounds x="3843" y="473" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t_call_incomplete" bpmnElement="t_call_incomplete">
+        <dc:Bounds x="3933" y="469" width="144" height="52" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t_incomplete" bpmnElement="t_incomplete">
+        <dc:Bounds x="4107" y="471" width="116" height="48" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw_inc_after_split" bpmnElement="gw_inc_after_split">
+        <dc:Bounds x="4263" y="473" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw_reoffer_split" bpmnElement="gw_reoffer_split">
+        <dc:Bounds x="4263" y="603" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw_reoff_canc_skip_split" bpmnElement="gw_reoff_canc_skip_split">
+        <dc:Bounds x="4198" y="668" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw_reoff_canc_loop_join" bpmnElement="gw_reoff_canc_loop_join">
+        <dc:Bounds x="4128" y="718" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t_cancelled_reoff" bpmnElement="t_cancelled_reoff">
+        <dc:Bounds x="4008" y="718" width="104" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw_reoff_canc_loop_split" bpmnElement="gw_reoff_canc_loop_split">
+        <dc:Bounds x="3948" y="718" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw_reoff_canc_join" bpmnElement="gw_reoff_canc_join">
+        <dc:Bounds x="3883" y="668" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t_create_offer_2" bpmnElement="t_create_offer_2">
+        <dc:Bounds x="3736" y="666" width="118" height="48" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t_created_2" bpmnElement="t_created_2">
+        <dc:Bounds x="3606" y="666" width="108" height="48" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw_reoff_sent_split" bpmnElement="gw_reoff_sent_split">
+        <dc:Bounds x="3538" y="668" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t_sent_2" bpmnElement="t_sent_2">
+        <dc:Bounds x="3377" y="716" width="136" height="48" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw_reoff_sent_join" bpmnElement="gw_reoff_sent_join">
+        <dc:Bounds x="3308" y="668" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw_reoff_ret_split" bpmnElement="gw_reoff_ret_split">
+        <dc:Bounds x="3233" y="668" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t_returned_2" bpmnElement="t_returned_2">
+        <dc:Bounds x="3106" y="717" width="108" height="46" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw_reoff_ret_join" bpmnElement="gw_reoff_ret_join">
+        <dc:Bounds x="3033" y="668" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw_reoffer_join" bpmnElement="gw_reoffer_join">
+        <dc:Bounds x="3033" y="603" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw_pre_outcome_join" bpmnElement="gw_pre_outcome_join">
+        <dc:Bounds x="4333" y="238" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw_outcome_split" bpmnElement="gw_outcome_split">
+        <dc:Bounds x="4413" y="238" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw_cancel_entry_join" bpmnElement="gw_cancel_entry_join">
+        <dc:Bounds x="4508" y="163" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw_cancel_and_split" bpmnElement="gw_cancel_and_split">
+        <dc:Bounds x="4588" y="163" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw_end_canc1_skip_split" bpmnElement="gw_end_canc1_skip_split">
+        <dc:Bounds x="4668" y="118" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw_end_canc1_loop_join" bpmnElement="gw_end_canc1_loop_join">
+        <dc:Bounds x="4743" y="118" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t_cancelled_end1" bpmnElement="t_cancelled_end1">
+        <dc:Bounds x="4805" y="118" width="110" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw_end_canc1_loop_split" bpmnElement="gw_end_canc1_loop_split">
+        <dc:Bounds x="4933" y="118" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw_end_canc1_join" bpmnElement="gw_end_canc1_join">
+        <dc:Bounds x="5008" y="118" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t_a_cancelled" bpmnElement="t_a_cancelled">
+        <dc:Bounds x="4801" y="192" width="118" height="46" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw_cancel_and_join" bpmnElement="gw_cancel_and_join">
+        <dc:Bounds x="5083" y="163" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t_o_accepted" bpmnElement="t_o_accepted">
+        <dc:Bounds x="4523" y="276" width="114" height="48" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t_a_pending" bpmnElement="t_a_pending">
+        <dc:Bounds x="4663" y="276" width="114" height="48" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw_end_canc2_skip_split" bpmnElement="gw_end_canc2_skip_split">
+        <dc:Bounds x="4798" y="278" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw_end_canc2_loop_join" bpmnElement="gw_end_canc2_loop_join">
+        <dc:Bounds x="4868" y="303" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t_cancelled_end2" bpmnElement="t_cancelled_end2">
+        <dc:Bounds x="4925" y="303" width="110" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw_end_canc2_loop_split" bpmnElement="gw_end_canc2_loop_split">
+        <dc:Bounds x="5048" y="303" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw_end_canc2_join" bpmnElement="gw_end_canc2_join">
+        <dc:Bounds x="5113" y="278" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t_a_denied" bpmnElement="t_a_denied">
+        <dc:Bounds x="4588" y="401" width="114" height="48" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw_refused_join" bpmnElement="gw_refused_join">
+        <dc:Bounds x="4733" y="403" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t_o_refused" bpmnElement="t_o_refused">
+        <dc:Bounds x="4808" y="401" width="114" height="48" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw_refused_split" bpmnElement="gw_refused_split">
+        <dc:Bounds x="4953" y="403" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw_end_join" bpmnElement="gw_end_join">
+        <dc:Bounds x="5193" y="278" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_end" bpmnElement="end">
+        <dc:Bounds x="5287" y="282" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_flow_001_start_to_t_create_app" bpmnElement="flow_001_start_to_t_create_app">
+        <di:waypoint x="88" y="260" />
+        <di:waypoint x="124" y="260" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_002_t_create_app_to_gw_sub_split" bpmnElement="flow_002_t_create_app_to_gw_sub_split">
+        <di:waypoint x="256" y="260" />
+        <di:waypoint x="283" y="260" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_003_gw_sub_split_to_gw_sub_join" bpmnElement="flow_003_gw_sub_split_to_gw_sub_join">
+        <di:waypoint x="305" y="238" />
+        <di:waypoint x="305" y="200" />
+        <di:waypoint x="785" y="200" />
+        <di:waypoint x="785" y="238" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_004_gw_sub_split_to_t_submitted" bpmnElement="flow_004_gw_sub_split_to_t_submitted">
+        <di:waypoint x="305" y="282" />
+        <di:waypoint x="305" y="325" />
+        <di:waypoint x="354" y="325" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_005_t_submitted_to_gw_leads_join" bpmnElement="flow_005_t_submitted_to_gw_leads_join">
+        <di:waypoint x="466" y="325" />
+        <di:waypoint x="488" y="325" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_006_gw_leads_join_to_t_handle_leads" bpmnElement="flow_006_gw_leads_join_to_t_handle_leads">
+        <di:waypoint x="532" y="325" />
+        <di:waypoint x="556" y="325" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_007_t_handle_leads_to_gw_leads_split" bpmnElement="flow_007_t_handle_leads_to_gw_leads_split">
+        <di:waypoint x="674" y="325" />
+        <di:waypoint x="698" y="325" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_008_gw_leads_split_to_gw_leads_join" bpmnElement="flow_008_gw_leads_split_to_gw_leads_join">
+        <di:waypoint x="720" y="347" />
+        <di:waypoint x="720" y="385" />
+        <di:waypoint x="510" y="385" />
+        <di:waypoint x="510" y="347" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_009_gw_leads_split_to_gw_sub_join" bpmnElement="flow_009_gw_leads_split_to_gw_sub_join">
+        <di:waypoint x="742" y="325" />
+        <di:waypoint x="785" y="325" />
+        <di:waypoint x="785" y="282" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_010_gw_sub_join_to_gw_concept_and_split" bpmnElement="flow_010_gw_sub_join_to_gw_concept_and_split">
+        <di:waypoint x="807" y="260" />
+        <di:waypoint x="838" y="260" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_011_gw_concept_and_split_to_gw_comp_skip_split" bpmnElement="flow_011_gw_concept_and_split_to_gw_comp_skip_split">
+        <di:waypoint x="860" y="238" />
+        <di:waypoint x="860" y="185" />
+        <di:waypoint x="908" y="185" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_012_gw_comp_skip_split_to_gw_comp_skip_join" bpmnElement="flow_012_gw_comp_skip_split_to_gw_comp_skip_join">
+        <di:waypoint x="930" y="163" />
+        <di:waypoint x="930" y="85" />
+        <di:waypoint x="1305" y="85" />
+        <di:waypoint x="1305" y="163" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_013_gw_comp_skip_split_to_gw_comp_join" bpmnElement="flow_013_gw_comp_skip_split_to_gw_comp_join">
+        <di:waypoint x="952" y="185" />
+        <di:waypoint x="983" y="185" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_014_gw_comp_join_to_t_complete_app" bpmnElement="flow_014_gw_comp_join_to_t_complete_app">
+        <di:waypoint x="1027" y="185" />
+        <di:waypoint x="1052" y="185" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_015_t_complete_app_to_gw_comp_split" bpmnElement="flow_015_t_complete_app_to_gw_comp_split">
+        <di:waypoint x="1188" y="185" />
+        <di:waypoint x="1213" y="185" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_016_gw_comp_split_to_gw_comp_join" bpmnElement="flow_016_gw_comp_split_to_gw_comp_join">
+        <di:waypoint x="1235" y="207" />
+        <di:waypoint x="1235" y="240" />
+        <di:waypoint x="1005" y="240" />
+        <di:waypoint x="1005" y="207" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_017_gw_comp_split_to_gw_comp_skip_join" bpmnElement="flow_017_gw_comp_split_to_gw_comp_skip_join">
+        <di:waypoint x="1257" y="185" />
+        <di:waypoint x="1283" y="185" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_018_gw_comp_skip_join_to_gw_concept_and_join" bpmnElement="flow_018_gw_comp_skip_join_to_gw_concept_and_join">
+        <di:waypoint x="1327" y="185" />
+        <di:waypoint x="1375" y="185" />
+        <di:waypoint x="1375" y="238" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_019_gw_concept_and_split_to_t_concept" bpmnElement="flow_019_gw_concept_and_split_to_t_concept">
+        <di:waypoint x="860" y="282" />
+        <di:waypoint x="860" y="335" />
+        <di:waypoint x="1063" y="335" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_020_t_concept_to_gw_concept_and_join" bpmnElement="flow_020_t_concept_to_gw_concept_and_join">
+        <di:waypoint x="1177" y="335" />
+        <di:waypoint x="1375" y="335" />
+        <di:waypoint x="1375" y="282" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_021_gw_concept_and_join_to_t_accepted" bpmnElement="flow_021_gw_concept_and_join_to_t_accepted">
+        <di:waypoint x="1397" y="260" />
+        <di:waypoint x="1429" y="260" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_022_t_accepted_to_gw_offer_join" bpmnElement="flow_022_t_accepted_to_gw_offer_join">
+        <di:waypoint x="1541" y="260" />
+        <di:waypoint x="1568" y="260" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_023_gw_offer_join_to_t_create_offer_1" bpmnElement="flow_023_gw_offer_join_to_t_create_offer_1">
+        <di:waypoint x="1612" y="260" />
+        <di:waypoint x="1640" y="260" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_024_t_create_offer_1_to_t_created_1" bpmnElement="flow_024_t_create_offer_1_to_t_created_1">
+        <di:waypoint x="1760" y="260" />
+        <di:waypoint x="1785" y="260" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_025_t_created_1_to_gw_sent_split" bpmnElement="flow_025_t_created_1_to_gw_sent_split">
+        <di:waypoint x="1895" y="260" />
+        <di:waypoint x="1923" y="260" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_026_gw_sent_split_to_gw_sent_loop_join" bpmnElement="flow_026_gw_sent_split_to_gw_sent_loop_join">
+        <di:waypoint x="1945" y="238" />
+        <di:waypoint x="1945" y="210" />
+        <di:waypoint x="1998" y="210" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_027_gw_sent_loop_join_to_t_sent_1" bpmnElement="flow_027_gw_sent_loop_join_to_t_sent_1">
+        <di:waypoint x="2042" y="210" />
+        <di:waypoint x="2064" y="210" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_028_t_sent_1_to_gw_sent_loop_split" bpmnElement="flow_028_t_sent_1_to_gw_sent_loop_split">
+        <di:waypoint x="2206" y="210" />
+        <di:waypoint x="2228" y="210" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_029_gw_sent_loop_split_to_gw_sent_loop_join" bpmnElement="flow_029_gw_sent_loop_split_to_gw_sent_loop_join">
+        <di:waypoint x="2250" y="188" />
+        <di:waypoint x="2250" y="155" />
+        <di:waypoint x="2020" y="155" />
+        <di:waypoint x="2020" y="188" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_030_gw_sent_loop_split_to_gw_sent_join" bpmnElement="flow_030_gw_sent_loop_split_to_gw_sent_join">
+        <di:waypoint x="2272" y="210" />
+        <di:waypoint x="2320" y="210" />
+        <di:waypoint x="2320" y="238" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_031_gw_sent_split_to_gw_sent_join" bpmnElement="flow_031_gw_sent_split_to_gw_sent_join">
+        <di:waypoint x="1945" y="282" />
+        <di:waypoint x="1945" y="310" />
+        <di:waypoint x="2320" y="310" />
+        <di:waypoint x="2320" y="282" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_032_gw_sent_join_to_gw_batch_offer_split" bpmnElement="flow_032_gw_sent_join_to_gw_batch_offer_split">
+        <di:waypoint x="2342" y="260" />
+        <di:waypoint x="2378" y="260" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_033_gw_batch_offer_split_to_gw_offer_join" bpmnElement="flow_033_gw_batch_offer_split_to_gw_offer_join">
+        <di:waypoint x="2400" y="238" />
+        <di:waypoint x="2400" y="110" />
+        <di:waypoint x="1590" y="110" />
+        <di:waypoint x="1590" y="238" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_034_gw_batch_offer_split_to_gw_call_join" bpmnElement="flow_034_gw_batch_offer_split_to_gw_call_join">
+        <di:waypoint x="2422" y="260" />
+        <di:waypoint x="2458" y="260" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_035_gw_batch_offer_split_to_gw_early_cancel_join" bpmnElement="flow_035_gw_batch_offer_split_to_gw_early_cancel_join">
+        <di:waypoint x="2400" y="282" />
+        <di:waypoint x="2400" y="390" />
+        <di:waypoint x="2853" y="390" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_036_gw_call_join_to_t_call_offers" bpmnElement="flow_036_gw_call_join_to_t_call_offers">
+        <di:waypoint x="2502" y="260" />
+        <di:waypoint x="2529" y="260" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_037_t_call_offers_to_gw_call_split" bpmnElement="flow_037_t_call_offers_to_gw_call_split">
+        <di:waypoint x="2661" y="260" />
+        <di:waypoint x="2688" y="260" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_038_gw_call_split_to_gw_call_join" bpmnElement="flow_038_gw_call_split_to_gw_call_join">
+        <di:waypoint x="2710" y="238" />
+        <di:waypoint x="2710" y="185" />
+        <di:waypoint x="2480" y="185" />
+        <di:waypoint x="2480" y="238" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_039_gw_call_split_to_t_complete" bpmnElement="flow_039_gw_call_split_to_t_complete">
+        <di:waypoint x="2732" y="260" />
+        <di:waypoint x="2772" y="260" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_040_gw_call_split_to_gw_post_call_branch" bpmnElement="flow_040_gw_call_split_to_gw_post_call_branch">
+        <di:waypoint x="2710" y="282" />
+        <di:waypoint x="2710" y="323" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_041_gw_post_call_branch_to_gw_early_cancel_join" bpmnElement="flow_041_gw_post_call_branch_to_gw_early_cancel_join">
+        <di:waypoint x="2732" y="345" />
+        <di:waypoint x="2875" y="345" />
+        <di:waypoint x="2875" y="368" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_042_gw_post_call_branch_to_gw_off_canc_skip_split" bpmnElement="flow_042_gw_post_call_branch_to_gw_off_canc_skip_split">
+        <di:waypoint x="2688" y="345" />
+        <di:waypoint x="2640" y="345" />
+        <di:waypoint x="2640" y="450" />
+        <di:waypoint x="2597" y="450" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_043_gw_off_canc_skip_split_to_gw_off_canc_join" bpmnElement="flow_043_gw_off_canc_skip_split_to_gw_off_canc_join">
+        <di:waypoint x="2575" y="428" />
+        <di:waypoint x="2575" y="405" />
+        <di:waypoint x="2180" y="405" />
+        <di:waypoint x="2180" y="428" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_044_gw_off_canc_skip_split_to_gw_off_canc_loop_join" bpmnElement="flow_044_gw_off_canc_skip_split_to_gw_off_canc_loop_join">
+        <di:waypoint x="2575" y="472" />
+        <di:waypoint x="2575" y="490" />
+        <di:waypoint x="2502" y="490" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_045_gw_off_canc_loop_join_to_t_cancelled_off" bpmnElement="flow_045_gw_off_canc_loop_join_to_t_cancelled_off">
+        <di:waypoint x="2458" y="490" />
+        <di:waypoint x="2425" y="490" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_046_t_cancelled_off_to_gw_off_canc_loop_split" bpmnElement="flow_046_t_cancelled_off_to_gw_off_canc_loop_split">
+        <di:waypoint x="2315" y="490" />
+        <di:waypoint x="2282" y="490" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_047_gw_off_canc_loop_split_to_gw_off_canc_loop_join" bpmnElement="flow_047_gw_off_canc_loop_split_to_gw_off_canc_loop_join">
+        <di:waypoint x="2260" y="512" />
+        <di:waypoint x="2260" y="540" />
+        <di:waypoint x="2480" y="540" />
+        <di:waypoint x="2480" y="512" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_048_gw_off_canc_loop_split_to_gw_off_canc_join" bpmnElement="flow_048_gw_off_canc_loop_split_to_gw_off_canc_join">
+        <di:waypoint x="2238" y="490" />
+        <di:waypoint x="2180" y="490" />
+        <di:waypoint x="2180" y="472" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_049_gw_off_canc_join_to_gw_offer_join" bpmnElement="flow_049_gw_off_canc_join_to_gw_offer_join">
+        <di:waypoint x="2158" y="450" />
+        <di:waypoint x="1590" y="450" />
+        <di:waypoint x="1590" y="282" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_050_t_complete_to_gw_skip_val_split" bpmnElement="flow_050_t_complete_to_gw_skip_val_split">
+        <di:waypoint x="2888" y="260" />
+        <di:waypoint x="2933" y="260" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_051_gw_early_cancel_join_to_gw_cancel_bypass_join" bpmnElement="flow_051_gw_early_cancel_join_to_gw_cancel_bypass_join">
+        <di:waypoint x="2897" y="390" />
+        <di:waypoint x="2915" y="390" />
+        <di:waypoint x="2915" y="130" />
+        <di:waypoint x="2933" y="130" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_052_gw_skip_val_split_to_gw_cancel_bypass_join" bpmnElement="flow_052_gw_skip_val_split_to_gw_cancel_bypass_join">
+        <di:waypoint x="2955" y="238" />
+        <di:waypoint x="2955" y="152" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_053_gw_skip_val_split_to_gw_val_join" bpmnElement="flow_053_gw_skip_val_split_to_gw_val_join">
+        <di:waypoint x="2977" y="260" />
+        <di:waypoint x="3033" y="260" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_054_gw_val_join_to_t_validate_app" bpmnElement="flow_054_gw_val_join_to_t_validate_app">
+        <di:waypoint x="3077" y="260" />
+        <di:waypoint x="3106" y="260" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_055_t_validate_app_to_t_validating" bpmnElement="flow_055_t_validate_app_to_t_validating">
+        <di:waypoint x="3244" y="260" />
+        <di:waypoint x="3272" y="260" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_056_t_validating_to_gw_ret_skip_split" bpmnElement="flow_056_t_validating_to_gw_ret_skip_split">
+        <di:waypoint x="3388" y="260" />
+        <di:waypoint x="3418" y="260" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_057_gw_ret_skip_split_to_gw_ret_join" bpmnElement="flow_057_gw_ret_skip_split_to_gw_ret_join">
+        <di:waypoint x="3440" y="238" />
+        <di:waypoint x="3440" y="200" />
+        <di:waypoint x="3785" y="200" />
+        <di:waypoint x="3785" y="238" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_058_gw_ret_skip_split_to_gw_ret_loop_join" bpmnElement="flow_058_gw_ret_skip_split_to_gw_ret_loop_join">
+        <di:waypoint x="3440" y="282" />
+        <di:waypoint x="3440" y="315" />
+        <di:waypoint x="3498" y="315" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_059_gw_ret_loop_join_to_t_returned_1" bpmnElement="flow_059_gw_ret_loop_join_to_t_returned_1">
+        <di:waypoint x="3542" y="315" />
+        <di:waypoint x="3564" y="315" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_060_t_returned_1_to_gw_ret_loop_split" bpmnElement="flow_060_t_returned_1_to_gw_ret_loop_split">
+        <di:waypoint x="3676" y="315" />
+        <di:waypoint x="3698" y="315" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_061_gw_ret_loop_split_to_gw_ret_loop_join" bpmnElement="flow_061_gw_ret_loop_split_to_gw_ret_loop_join">
+        <di:waypoint x="3720" y="337" />
+        <di:waypoint x="3720" y="370" />
+        <di:waypoint x="3520" y="370" />
+        <di:waypoint x="3520" y="337" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_062_gw_ret_loop_split_to_gw_ret_join" bpmnElement="flow_062_gw_ret_loop_split_to_gw_ret_join">
+        <di:waypoint x="3742" y="315" />
+        <di:waypoint x="3785" y="315" />
+        <di:waypoint x="3785" y="282" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_063_gw_ret_join_to_gw_val_branch_split" bpmnElement="flow_063_gw_ret_join_to_gw_val_branch_split">
+        <di:waypoint x="3807" y="260" />
+        <di:waypoint x="3843" y="260" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_064_gw_val_branch_split_to_gw_inc_loop_join" bpmnElement="flow_064_gw_val_branch_split_to_gw_inc_loop_join">
+        <di:waypoint x="3865" y="282" />
+        <di:waypoint x="3865" y="473" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_065_gw_inc_loop_join_to_t_call_incomplete" bpmnElement="flow_065_gw_inc_loop_join_to_t_call_incomplete">
+        <di:waypoint x="3887" y="495" />
+        <di:waypoint x="3933" y="495" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_066_t_call_incomplete_to_t_incomplete" bpmnElement="flow_066_t_call_incomplete_to_t_incomplete">
+        <di:waypoint x="4077" y="495" />
+        <di:waypoint x="4107" y="495" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_067_t_incomplete_to_gw_inc_after_split" bpmnElement="flow_067_t_incomplete_to_gw_inc_after_split">
+        <di:waypoint x="4223" y="495" />
+        <di:waypoint x="4263" y="495" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_068_gw_inc_after_split_to_gw_inc_loop_join" bpmnElement="flow_068_gw_inc_after_split_to_gw_inc_loop_join">
+        <di:waypoint x="4307" y="495" />
+        <di:waypoint x="4330" y="495" />
+        <di:waypoint x="4330" y="565" />
+        <di:waypoint x="3865" y="565" />
+        <di:waypoint x="3865" y="517" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_069_gw_inc_after_split_to_gw_reoffer_split" bpmnElement="flow_069_gw_inc_after_split_to_gw_reoffer_split">
+        <di:waypoint x="4285" y="517" />
+        <di:waypoint x="4285" y="603" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_070_gw_reoffer_split_to_gw_reoffer_join" bpmnElement="flow_070_gw_reoffer_split_to_gw_reoffer_join">
+        <di:waypoint x="4263" y="625" />
+        <di:waypoint x="4240" y="625" />
+        <di:waypoint x="4240" y="580" />
+        <di:waypoint x="3105" y="580" />
+        <di:waypoint x="3105" y="625" />
+        <di:waypoint x="3077" y="625" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_071_gw_reoffer_split_to_gw_reoff_canc_skip_split" bpmnElement="flow_071_gw_reoffer_split_to_gw_reoff_canc_skip_split">
+        <di:waypoint x="4285" y="647" />
+        <di:waypoint x="4285" y="690" />
+        <di:waypoint x="4242" y="690" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_072_gw_reoff_canc_skip_split_to_gw_reoff_canc_join" bpmnElement="flow_072_gw_reoff_canc_skip_split_to_gw_reoff_canc_join">
+        <di:waypoint x="4220" y="668" />
+        <di:waypoint x="4220" y="640" />
+        <di:waypoint x="3905" y="640" />
+        <di:waypoint x="3905" y="668" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_073_gw_reoff_canc_skip_split_to_gw_reoff_canc_loop_join" bpmnElement="flow_073_gw_reoff_canc_skip_split_to_gw_reoff_canc_loop_join">
+        <di:waypoint x="4220" y="712" />
+        <di:waypoint x="4220" y="740" />
+        <di:waypoint x="4172" y="740" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_074_gw_reoff_canc_loop_join_to_t_cancelled_reoff" bpmnElement="flow_074_gw_reoff_canc_loop_join_to_t_cancelled_reoff">
+        <di:waypoint x="4128" y="740" />
+        <di:waypoint x="4112" y="740" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_075_t_cancelled_reoff_to_gw_reoff_canc_loop_split" bpmnElement="flow_075_t_cancelled_reoff_to_gw_reoff_canc_loop_split">
+        <di:waypoint x="4008" y="740" />
+        <di:waypoint x="3992" y="740" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_076_gw_reoff_canc_loop_split_to_gw_reoff_canc_loop_join" bpmnElement="flow_076_gw_reoff_canc_loop_split_to_gw_reoff_canc_loop_join">
+        <di:waypoint x="3970" y="762" />
+        <di:waypoint x="3970" y="785" />
+        <di:waypoint x="4150" y="785" />
+        <di:waypoint x="4150" y="762" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_077_gw_reoff_canc_loop_split_to_gw_reoff_canc_join" bpmnElement="flow_077_gw_reoff_canc_loop_split_to_gw_reoff_canc_join">
+        <di:waypoint x="3948" y="740" />
+        <di:waypoint x="3905" y="740" />
+        <di:waypoint x="3905" y="712" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_078_gw_reoff_canc_join_to_t_create_offer_2" bpmnElement="flow_078_gw_reoff_canc_join_to_t_create_offer_2">
+        <di:waypoint x="3883" y="690" />
+        <di:waypoint x="3854" y="690" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_079_t_create_offer_2_to_t_created_2" bpmnElement="flow_079_t_create_offer_2_to_t_created_2">
+        <di:waypoint x="3736" y="690" />
+        <di:waypoint x="3714" y="690" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_080_t_created_2_to_gw_reoff_sent_split" bpmnElement="flow_080_t_created_2_to_gw_reoff_sent_split">
+        <di:waypoint x="3606" y="690" />
+        <di:waypoint x="3582" y="690" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_081_gw_reoff_sent_split_to_gw_reoff_sent_join" bpmnElement="flow_081_gw_reoff_sent_split_to_gw_reoff_sent_join">
+        <di:waypoint x="3560" y="668" />
+        <di:waypoint x="3560" y="640" />
+        <di:waypoint x="3330" y="640" />
+        <di:waypoint x="3330" y="668" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_082_gw_reoff_sent_split_to_t_sent_2" bpmnElement="flow_082_gw_reoff_sent_split_to_t_sent_2">
+        <di:waypoint x="3560" y="712" />
+        <di:waypoint x="3560" y="740" />
+        <di:waypoint x="3513" y="740" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_083_t_sent_2_to_gw_reoff_sent_join" bpmnElement="flow_083_t_sent_2_to_gw_reoff_sent_join">
+        <di:waypoint x="3377" y="740" />
+        <di:waypoint x="3330" y="740" />
+        <di:waypoint x="3330" y="712" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_084_gw_reoff_sent_join_to_gw_reoff_ret_split" bpmnElement="flow_084_gw_reoff_sent_join_to_gw_reoff_ret_split">
+        <di:waypoint x="3308" y="690" />
+        <di:waypoint x="3277" y="690" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_085_gw_reoff_ret_split_to_gw_reoff_ret_join" bpmnElement="flow_085_gw_reoff_ret_split_to_gw_reoff_ret_join">
+        <di:waypoint x="3255" y="668" />
+        <di:waypoint x="3255" y="640" />
+        <di:waypoint x="3055" y="640" />
+        <di:waypoint x="3055" y="668" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_086_gw_reoff_ret_split_to_t_returned_2" bpmnElement="flow_086_gw_reoff_ret_split_to_t_returned_2">
+        <di:waypoint x="3255" y="712" />
+        <di:waypoint x="3255" y="740" />
+        <di:waypoint x="3214" y="740" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_087_t_returned_2_to_gw_reoff_ret_join" bpmnElement="flow_087_t_returned_2_to_gw_reoff_ret_join">
+        <di:waypoint x="3106" y="740" />
+        <di:waypoint x="3055" y="740" />
+        <di:waypoint x="3055" y="712" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_088_gw_reoff_ret_join_to_gw_reoffer_join" bpmnElement="flow_088_gw_reoff_ret_join_to_gw_reoffer_join">
+        <di:waypoint x="3055" y="668" />
+        <di:waypoint x="3055" y="647" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_089_gw_reoffer_join_to_gw_val_join" bpmnElement="flow_089_gw_reoffer_join_to_gw_val_join">
+        <di:waypoint x="3055" y="603" />
+        <di:waypoint x="3055" y="282" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_090_gw_val_branch_split_to_gw_pre_outcome_join" bpmnElement="flow_090_gw_val_branch_split_to_gw_pre_outcome_join">
+        <di:waypoint x="3887" y="260" />
+        <di:waypoint x="4333" y="260" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_091_gw_inc_after_split_to_gw_pre_outcome_join" bpmnElement="flow_091_gw_inc_after_split_to_gw_pre_outcome_join">
+        <di:waypoint x="4285" y="473" />
+        <di:waypoint x="4285" y="360" />
+        <di:waypoint x="4355" y="360" />
+        <di:waypoint x="4355" y="282" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_092_gw_pre_outcome_join_to_gw_outcome_split" bpmnElement="flow_092_gw_pre_outcome_join_to_gw_outcome_split">
+        <di:waypoint x="4377" y="260" />
+        <di:waypoint x="4413" y="260" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_093_gw_cancel_bypass_join_to_gw_cancel_entry_join" bpmnElement="flow_093_gw_cancel_bypass_join_to_gw_cancel_entry_join">
+        <di:waypoint x="2955" y="108" />
+        <di:waypoint x="2955" y="65" />
+        <di:waypoint x="4530" y="65" />
+        <di:waypoint x="4530" y="163" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_094_gw_outcome_split_to_gw_cancel_entry_join" bpmnElement="flow_094_gw_outcome_split_to_gw_cancel_entry_join">
+        <di:waypoint x="4435" y="238" />
+        <di:waypoint x="4435" y="185" />
+        <di:waypoint x="4508" y="185" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_095_gw_cancel_entry_join_to_gw_cancel_and_split" bpmnElement="flow_095_gw_cancel_entry_join_to_gw_cancel_and_split">
+        <di:waypoint x="4552" y="185" />
+        <di:waypoint x="4588" y="185" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_096_gw_cancel_and_split_to_gw_end_canc1_skip_split" bpmnElement="flow_096_gw_cancel_and_split_to_gw_end_canc1_skip_split">
+        <di:waypoint x="4610" y="163" />
+        <di:waypoint x="4610" y="140" />
+        <di:waypoint x="4668" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_097_gw_end_canc1_skip_split_to_gw_end_canc1_join" bpmnElement="flow_097_gw_end_canc1_skip_split_to_gw_end_canc1_join">
+        <di:waypoint x="4690" y="118" />
+        <di:waypoint x="4690" y="95" />
+        <di:waypoint x="5030" y="95" />
+        <di:waypoint x="5030" y="118" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_098_gw_end_canc1_skip_split_to_gw_end_canc1_loop_join" bpmnElement="flow_098_gw_end_canc1_skip_split_to_gw_end_canc1_loop_join">
+        <di:waypoint x="4712" y="140" />
+        <di:waypoint x="4743" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_099_gw_end_canc1_loop_join_to_t_cancelled_end1" bpmnElement="flow_099_gw_end_canc1_loop_join_to_t_cancelled_end1">
+        <di:waypoint x="4787" y="140" />
+        <di:waypoint x="4805" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_100_t_cancelled_end1_to_gw_end_canc1_loop_split" bpmnElement="flow_100_t_cancelled_end1_to_gw_end_canc1_loop_split">
+        <di:waypoint x="4915" y="140" />
+        <di:waypoint x="4933" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_101_gw_end_canc1_loop_split_to_gw_end_canc1_loop_join" bpmnElement="flow_101_gw_end_canc1_loop_split_to_gw_end_canc1_loop_join">
+        <di:waypoint x="4955" y="162" />
+        <di:waypoint x="4955" y="178" />
+        <di:waypoint x="4765" y="178" />
+        <di:waypoint x="4765" y="162" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_102_gw_end_canc1_loop_split_to_gw_end_canc1_join" bpmnElement="flow_102_gw_end_canc1_loop_split_to_gw_end_canc1_join">
+        <di:waypoint x="4977" y="140" />
+        <di:waypoint x="5008" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_103_gw_end_canc1_join_to_gw_cancel_and_join" bpmnElement="flow_103_gw_end_canc1_join_to_gw_cancel_and_join">
+        <di:waypoint x="5052" y="140" />
+        <di:waypoint x="5105" y="140" />
+        <di:waypoint x="5105" y="163" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_104_gw_cancel_and_split_to_t_a_cancelled" bpmnElement="flow_104_gw_cancel_and_split_to_t_a_cancelled">
+        <di:waypoint x="4610" y="207" />
+        <di:waypoint x="4610" y="215" />
+        <di:waypoint x="4801" y="215" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_105_t_a_cancelled_to_gw_cancel_and_join" bpmnElement="flow_105_t_a_cancelled_to_gw_cancel_and_join">
+        <di:waypoint x="4919" y="215" />
+        <di:waypoint x="5105" y="215" />
+        <di:waypoint x="5105" y="207" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_106_gw_outcome_split_to_t_o_accepted" bpmnElement="flow_106_gw_outcome_split_to_t_o_accepted">
+        <di:waypoint x="4457" y="260" />
+        <di:waypoint x="4485" y="260" />
+        <di:waypoint x="4485" y="300" />
+        <di:waypoint x="4523" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_107_t_o_accepted_to_t_a_pending" bpmnElement="flow_107_t_o_accepted_to_t_a_pending">
+        <di:waypoint x="4637" y="300" />
+        <di:waypoint x="4663" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_108_t_a_pending_to_gw_end_canc2_skip_split" bpmnElement="flow_108_t_a_pending_to_gw_end_canc2_skip_split">
+        <di:waypoint x="4777" y="300" />
+        <di:waypoint x="4798" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_109_gw_end_canc2_skip_split_to_gw_end_canc2_join" bpmnElement="flow_109_gw_end_canc2_skip_split_to_gw_end_canc2_join">
+        <di:waypoint x="4820" y="278" />
+        <di:waypoint x="4820" y="255" />
+        <di:waypoint x="5135" y="255" />
+        <di:waypoint x="5135" y="278" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_110_gw_end_canc2_skip_split_to_gw_end_canc2_loop_join" bpmnElement="flow_110_gw_end_canc2_skip_split_to_gw_end_canc2_loop_join">
+        <di:waypoint x="4820" y="322" />
+        <di:waypoint x="4820" y="325" />
+        <di:waypoint x="4868" y="325" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_111_gw_end_canc2_loop_join_to_t_cancelled_end2" bpmnElement="flow_111_gw_end_canc2_loop_join_to_t_cancelled_end2">
+        <di:waypoint x="4912" y="325" />
+        <di:waypoint x="4925" y="325" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_112_t_cancelled_end2_to_gw_end_canc2_loop_split" bpmnElement="flow_112_t_cancelled_end2_to_gw_end_canc2_loop_split">
+        <di:waypoint x="5035" y="325" />
+        <di:waypoint x="5048" y="325" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_113_gw_end_canc2_loop_split_to_gw_end_canc2_loop_join" bpmnElement="flow_113_gw_end_canc2_loop_split_to_gw_end_canc2_loop_join">
+        <di:waypoint x="5070" y="347" />
+        <di:waypoint x="5070" y="365" />
+        <di:waypoint x="4890" y="365" />
+        <di:waypoint x="4890" y="347" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_114_gw_end_canc2_loop_split_to_gw_end_canc2_join" bpmnElement="flow_114_gw_end_canc2_loop_split_to_gw_end_canc2_join">
+        <di:waypoint x="5092" y="325" />
+        <di:waypoint x="5135" y="325" />
+        <di:waypoint x="5135" y="322" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_115_gw_outcome_split_to_t_a_denied" bpmnElement="flow_115_gw_outcome_split_to_t_a_denied">
+        <di:waypoint x="4435" y="282" />
+        <di:waypoint x="4435" y="425" />
+        <di:waypoint x="4588" y="425" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_116_t_a_denied_to_gw_refused_join" bpmnElement="flow_116_t_a_denied_to_gw_refused_join">
+        <di:waypoint x="4702" y="425" />
+        <di:waypoint x="4733" y="425" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_117_gw_refused_join_to_t_o_refused" bpmnElement="flow_117_gw_refused_join_to_t_o_refused">
+        <di:waypoint x="4777" y="425" />
+        <di:waypoint x="4808" y="425" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_118_t_o_refused_to_gw_refused_split" bpmnElement="flow_118_t_o_refused_to_gw_refused_split">
+        <di:waypoint x="4922" y="425" />
+        <di:waypoint x="4953" y="425" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_119_gw_refused_split_to_gw_refused_join" bpmnElement="flow_119_gw_refused_split_to_gw_refused_join">
+        <di:waypoint x="4975" y="403" />
+        <di:waypoint x="4975" y="380" />
+        <di:waypoint x="4755" y="380" />
+        <di:waypoint x="4755" y="403" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_120_gw_cancel_and_join_to_gw_end_join" bpmnElement="flow_120_gw_cancel_and_join_to_gw_end_join">
+        <di:waypoint x="5127" y="185" />
+        <di:waypoint x="5215" y="185" />
+        <di:waypoint x="5215" y="278" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_121_gw_end_canc2_join_to_gw_end_join" bpmnElement="flow_121_gw_end_canc2_join_to_gw_end_join">
+        <di:waypoint x="5157" y="300" />
+        <di:waypoint x="5193" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_122_gw_refused_split_to_gw_end_join" bpmnElement="flow_122_gw_refused_split_to_gw_end_join">
+        <di:waypoint x="4997" y="425" />
+        <di:waypoint x="5215" y="425" />
+        <di:waypoint x="5215" y="322" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_flow_123_gw_end_join_to_end" bpmnElement="flow_123_gw_end_join_to_end">
+        <di:waypoint x="5237" y="300" />
+        <di:waypoint x="5287" y="300" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
