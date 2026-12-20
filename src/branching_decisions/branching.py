@@ -10,7 +10,6 @@ VERSION DATE: 20/12/2026
 #-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_
 # Imports
 from __future__ import annotations
-import csv
 import json
 import math
 import random
@@ -134,16 +133,16 @@ class BranchingModelImpl:
         mode='advanced': decision trees (+ attribute sampling).
     """
 
-    def __init__(self, mode: str = "advanced", probabilities_csv: str | Path | None = None,
+    def __init__(self, mode: str = "advanced", probabilities_json: str | Path | None = None,
                  trees_json: str | Path | None = None, attributes_json: str | Path | None = None, *,
                  seed: int | None = None, concurrency: str = "silent_first", time_unit_s: float = 1.0,
                  leaf_smoothing: float = 0.0, update_case_attributes: bool = True, track_choices: bool = True,
                  start_time_fn: Callable[[Case], float | None] | None = None):
         """__init__
         Params:
-            - mode (str): 'basic' (needs probabilities_csv) or 'advanced' (needs trees_json; probabilities_csv is optional
+            - mode (str): 'basic' (needs probabilities_json) or 'advanced' (needs trees_json; probabilities_json is optional
                   and only used for decision points that are missing in the JSON).
-            - probabilities_csv (str | Path | None): branching_probabilities_basic.csv of the basic notebook.
+            - probabilities_json (str | Path | None): branching_probabilities_basic.json of the basic notebook.
             - trees_json (str | Path | None): branch_trees.json of the advanced notebook.
             - attributes_json (str | Path | None): attributes.json of the advanced notebook (event attributes, optional).
             - seed (int | None): Seed of the random generator.
@@ -170,9 +169,9 @@ class BranchingModelImpl:
         self.attributes = AttributeSampler.from_json(attributes_json) if attributes_json else None
 
         if mode == "basic":
-            if probabilities_csv is None:
-                raise ValueError("mode='basic' needs probabilities_csv")
-            self._load_csv(probabilities_csv)
+            if probabilities_json is None:
+                raise ValueError("mode='basic' needs probabilities_json")
+            self._load_probabilities_json(probabilities_json)
         else:
             if trees_json is None:
                 raise ValueError("mode='advanced' needs trees_json")
@@ -180,8 +179,8 @@ class BranchingModelImpl:
             self._plan = self._feature_plan(art["feature_cols"])
             for dp, d in art["decision_points"].items():
                 self._add_dp(dp, d["branches"], d["prior"], d.get("tree"))
-            if probabilities_csv is not None: # decision points that the JSON does not have
-                self._load_csv(probabilities_csv, only_missing=True)
+            if probabilities_json is not None: # decision points that the JSON does not have
+                self._load_probabilities_json(probabilities_json, only_missing=True)
 
     # Loading
     def _add_dp(self, dp: str, branches: list[str], prior: list[float | None], tree: dict | None) -> None:
@@ -193,18 +192,17 @@ class BranchingModelImpl:
         for b in branches:
             self._t2dps.setdefault(b, []).append(dp)
 
-    def _load_csv(self, path: str | Path, only_missing: bool = False) -> None:
-        rows: dict[str, list[tuple[str, float | None]]] = {}
-        with open(path, newline="") as f:
-            for r in csv.DictReader(f):
-                try:
-                    p = float(r["probability"])
-                except (TypeError, ValueError):
-                    p = None
-                rows.setdefault(r["decision_point"], []).append((r["transition"], p))
-        for dp, recs in rows.items():
-            if not (only_missing and dp in self._dps):
-                self._add_dp(dp, [t for t, _ in recs], [p for _, p in recs], None)
+    def _load_probabilities_json(self, path: str | Path, only_missing: bool = False) -> None:
+        """Load the per-decision branch lists exported by branching_basic_.ipynb."""
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+        for dp, rows in data.items():
+            if only_missing and dp in self._dps:
+                continue
+            if not rows:
+                raise ValueError(f"No branches for decision point {dp}")
+            branches = [row["transition"] for row in rows]
+            prior = [row["probability"] for row in rows]
+            self._add_dp(dp, branches, prior, None)
 
     @staticmethod
     def _feature_plan(feature_cols: list[str]) -> list[tuple[str, str, Any]]:
