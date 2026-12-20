@@ -1,0 +1,28 @@
+|--- n_O_Created <= 1.50
+|   |--- last_CreditScore <= 597.50
+|   |   |--- case_ApplicationType_Limit raise <= 0.50
+|   |   |   |--- class: tau sfl_flow
+|   |   |--- case_ApplicationType_Limit raise >  0.50
+|   |   |   |--- elapsed_h <= 424.96
+|   |   |   |   |--- class: tau sfl_flow
+|   |   |   |--- elapsed_h >  424.96
+|   |   |   |   |--- class: tau sfl_flow
+|   |--- last_CreditScore >  597.50
+|   |   |--- elapsed_h <= 666.87
+|   |   |   |--- class: tau sfl_flow
+|   |   |--- elapsed_h >  666.87
+|   |   |   |--- class: tau sfl_flow
+|--- n_O_Created >  1.50
+|   |--- n_O_Cancelled <= 0.50
+|   |   |--- n_O_Sent (mail and online) <= 1.50
+|   |   |   |--- n_O_Returned <= 1.50
+|   |   |   |   |--- class: tau sfl_flow
+|   |   |   |--- n_O_Returned >  1.50
+|   |   |   |   |--- class: tau sfl_flow
+|   |   |--- n_O_Sent (mail and online) >  1.50
+|   |   |   |--- class: tau sfl_flow
+|   |--- n_O_Cancelled >  0.50
+|   |   |--- n_O_Created <= 2.50
+|   |   |   |--- class: tau sfl_flow
+|   |   |--- n_O_Created >  2.50
+|   |   |   |--- class: tau sfl_flow

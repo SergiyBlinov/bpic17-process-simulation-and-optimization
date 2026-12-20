@@ -1,0 +1,13 @@
+|--- n_O_Created <= 1.50
+|   |--- class: tau sfl_flow
+|--- n_O_Created >  1.50
+|   |--- act_2_O_Cancelled <= 0.50
+|   |   |--- act_2_W_Call after offers <= 0.50
+|   |   |   |--- class: tau sfl_flow
+|   |   |--- act_2_W_Call after offers >  0.50
+|   |   |   |--- class: tau sfl_flow
+|   |--- act_2_O_Cancelled >  0.50
+|   |   |--- n_O_Create Offer <= 2.50
+|   |   |   |--- class: tau sfl_flow
+|   |   |--- n_O_Create Offer >  2.50
+|   |   |   |--- class: tau sfl_flow

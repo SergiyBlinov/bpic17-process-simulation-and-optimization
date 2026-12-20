@@ -1,0 +1,46 @@
+|--- n_O_Create Offer <= 1.50
+|   |--- n_W_Validate application <= 0.50
+|   |   |--- class: tau sfl_flow
+|   |--- n_W_Validate application >  0.50
+|   |   |--- act_2_O_Cancelled <= 0.50
+|   |   |   |--- class: tau sfl_flow
+|   |   |--- act_2_O_Cancelled >  0.50
+|   |   |   |--- class: tau sfl_flow
+|--- n_O_Create Offer >  1.50
+|   |--- n_O_Cancelled <= 1.50
+|   |   |--- n_O_Sent (mail and online) <= 1.50
+|   |   |   |--- act_3_A_Complete <= 0.50
+|   |   |   |   |--- n_A_Validating <= 0.50
+|   |   |   |   |   |--- class: tau sfl_flow
+|   |   |   |   |--- n_A_Validating >  0.50
+|   |   |   |   |   |--- class: tau sfl_flow
+|   |   |   |--- act_3_A_Complete >  0.50
+|   |   |   |   |--- class: tau sfl_flow
+|   |   |--- n_O_Sent (mail and online) >  1.50
+|   |   |   |--- class: tau sfl_flow
+|   |--- n_O_Cancelled >  1.50
+|   |   |--- n_O_Created <= 2.50
+|   |   |   |--- n_A_Validating <= 0.50
+|   |   |   |   |--- class: tau sfl_flow
+|   |   |   |--- n_A_Validating >  0.50
+|   |   |   |   |--- class: tau sfl_flow
+|   |   |--- n_O_Created >  2.50
+|   |   |   |--- n_O_Cancelled <= 2.50
+|   |   |   |   |--- n_O_Sent (mail and online) <= 2.50
+|   |   |   |   |   |--- elapsed_h <= 1062.31
+|   |   |   |   |   |   |--- class: tau sfl_flow
+|   |   |   |   |   |--- elapsed_h >  1062.31
+|   |   |   |   |   |   |--- class: tau sfl_flow
+|   |   |   |   |--- n_O_Sent (mail and online) >  2.50
+|   |   |   |   |   |--- class: tau sfl_flow
+|   |   |   |--- n_O_Cancelled >  2.50
+|   |   |   |   |--- n_O_Created <= 3.50
+|   |   |   |   |   |--- n_events <= 23.50
+|   |   |   |   |   |   |--- class: tau sfl_flow
+|   |   |   |   |   |--- n_events >  23.50
+|   |   |   |   |   |   |--- class: tau sfl_flow
+|   |   |   |   |--- n_O_Created >  3.50
+|   |   |   |   |   |--- n_O_Cancelled <= 3.50
+|   |   |   |   |   |   |--- class: tau sfl_flow
+|   |   |   |   |   |--- n_O_Cancelled >  3.50
+|   |   |   |   |   |   |--- class: tau sfl_flow

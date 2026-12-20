@@ -1,0 +1,43 @@
+|--- n_A_Incomplete <= 0.50
+|   |--- act_1_A_Validating <= 0.50
+|   |   |--- case_ApplicationType_Limit raise <= 0.50
+|   |   |   |--- last_CreditScore <= 594.50
+|   |   |   |   |--- act_2_W_Call after offers <= 0.50
+|   |   |   |   |   |--- last_OfferedAmount <= 7850.00
+|   |   |   |   |   |   |--- class: tau sfl_flow
+|   |   |   |   |   |--- last_OfferedAmount >  7850.00
+|   |   |   |   |   |   |--- class: tau sfl_flow
+|   |   |   |   |--- act_2_W_Call after offers >  0.50
+|   |   |   |   |   |--- class: tau sfl_flow
+|   |   |   |--- last_CreditScore >  594.50
+|   |   |   |   |--- last_FirstWithdrawalAmount <= 1.50
+|   |   |   |   |   |--- case_LoanGoal_Remaining debt home <= 0.50
+|   |   |   |   |   |   |--- class: tau sfl_flow
+|   |   |   |   |   |--- case_LoanGoal_Remaining debt home >  0.50
+|   |   |   |   |   |   |--- class: tau sfl_flow
+|   |   |   |   |--- last_FirstWithdrawalAmount >  1.50
+|   |   |   |   |   |--- last_NumberOfTerms <= 123.50
+|   |   |   |   |   |   |--- class: tau sfl_flow
+|   |   |   |   |   |--- last_NumberOfTerms >  123.50
+|   |   |   |   |   |   |--- class: tau sfl_flow
+|   |   |--- case_ApplicationType_Limit raise >  0.50
+|   |   |   |--- class: tau sfl_flow
+|   |--- act_1_A_Validating >  0.50
+|   |   |--- class: tau sfl_flow
+|--- n_A_Incomplete >  0.50
+|   |--- case_ApplicationType_Limit raise <= 0.50
+|   |   |--- n_O_Returned <= 0.50
+|   |   |   |--- class: tau sfl_flow
+|   |   |--- n_O_Returned >  0.50
+|   |   |   |--- last_OfferedAmount <= 15625.00
+|   |   |   |   |--- class: tau sfl_flow
+|   |   |   |--- last_OfferedAmount >  15625.00
+|   |   |   |   |--- act_3_O_Create Offer <= 0.50
+|   |   |   |   |   |--- last_CreditScore <= 682.00
+|   |   |   |   |   |   |--- class: tau sfl_flow
+|   |   |   |   |   |--- last_CreditScore >  682.00
+|   |   |   |   |   |   |--- class: tau sfl_flow
+|   |   |   |   |--- act_3_O_Create Offer >  0.50
+|   |   |   |   |   |--- class: tau sfl_flow
+|   |--- case_ApplicationType_Limit raise >  0.50
+|   |   |--- class: tau sfl_flow

@@ -1,0 +1,16 @@
+|--- last_CreditScore <= 605.00
+|   |--- case_ApplicationType_New credit <= 0.50
+|   |   |--- class: tau sfl_flow
+|   |--- case_ApplicationType_New credit >  0.50
+|   |   |--- n_O_Create Offer <= 2.50
+|   |   |   |--- class: tau sfl_flow
+|   |   |--- n_O_Create Offer >  2.50
+|   |   |   |--- class: tau sfl_flow
+|--- last_CreditScore >  605.00
+|   |--- case_LoanGoal_Unknown <= 0.50
+|   |   |--- act_3_W_Call after offers <= 0.50
+|   |   |   |--- class: tau sfl_flow
+|   |   |--- act_3_W_Call after offers >  0.50
+|   |   |   |--- class: tau sfl_flow
+|   |--- case_LoanGoal_Unknown >  0.50
+|   |   |--- class: tau sfl_flow

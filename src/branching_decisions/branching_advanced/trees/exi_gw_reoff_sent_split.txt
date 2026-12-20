@@ -1,0 +1,10 @@
+|--- last_CreditScore <= 595.50
+|   |--- last_NumberOfTerms <= 92.00
+|   |   |--- class: O_Sent (mail and online)
+|   |--- last_NumberOfTerms >  92.00
+|   |   |--- class: O_Sent (mail and online)
+|--- last_CreditScore >  595.50
+|   |--- case_RequestedAmount <= 17250.00
+|   |   |--- class: tau sfl_flow
+|   |--- case_RequestedAmount >  17250.00
+|   |   |--- class: tau sfl_flow

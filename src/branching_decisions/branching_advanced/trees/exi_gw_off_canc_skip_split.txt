@@ -1,0 +1,7 @@
+|--- act_1_W_Call after offers <= 0.50
+|   |--- class: tau sfl_flow
+|--- act_1_W_Call after offers >  0.50
+|   |--- n_events <= 7.50
+|   |   |--- class: tau sfl_flow
+|   |--- n_events >  7.50
+|   |   |--- class: tau sfl_flow

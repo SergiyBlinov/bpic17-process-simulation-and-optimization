@@ -1,0 +1,16 @@
+|--- case_ApplicationType_New credit <= 0.50
+|   |--- class: tau sfl_flow
+|--- case_ApplicationType_New credit >  0.50
+|   |--- case_RequestedAmount <= 800.00
+|   |   |--- class: tau sfl_flow
+|   |--- case_RequestedAmount >  800.00
+|   |   |--- case_LoanGoal_Unknown <= 0.50
+|   |   |   |--- case_LoanGoal_Not speficied <= 0.50
+|   |   |   |   |--- case_RequestedAmount <= 16075.00
+|   |   |   |   |   |--- class: A_Submitted
+|   |   |   |   |--- case_RequestedAmount >  16075.00
+|   |   |   |   |   |--- class: A_Submitted
+|   |   |   |--- case_LoanGoal_Not speficied >  0.50
+|   |   |   |   |--- class: A_Submitted
+|   |   |--- case_LoanGoal_Unknown >  0.50
+|   |   |   |--- class: tau sfl_flow

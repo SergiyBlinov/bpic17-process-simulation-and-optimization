@@ -1,0 +1,49 @@
+|--- n_W_Call incomplete files <= 0.50
+|   |--- elapsed_h <= 66.07
+|   |   |--- act_2_W_Validate application <= 0.50
+|   |   |   |--- class: tau sfl_flow
+|   |   |--- act_2_W_Validate application >  0.50
+|   |   |   |--- elapsed_h <= 1.50
+|   |   |   |   |--- class: tau sfl_flow
+|   |   |   |--- elapsed_h >  1.50
+|   |   |   |   |--- class: tau sfl_flow
+|   |--- elapsed_h >  66.07
+|   |   |--- act_2_W_Validate application <= 0.50
+|   |   |   |--- class: tau sfl_flow
+|   |   |--- act_2_W_Validate application >  0.50
+|   |   |   |--- elapsed_h <= 108.07
+|   |   |   |   |--- class: tau sfl_flow
+|   |   |   |--- elapsed_h >  108.07
+|   |   |   |   |--- last_CreditScore <= 732.50
+|   |   |   |   |   |--- class: tau sfl_flow
+|   |   |   |   |--- last_CreditScore >  732.50
+|   |   |   |   |   |--- class: tau sfl_flow
+|--- n_W_Call incomplete files >  0.50
+|   |--- act_3_A_Incomplete <= 0.50
+|   |   |--- act_3_O_Returned <= 0.50
+|   |   |   |--- last_CreditScore <= 296.00
+|   |   |   |   |--- class: tau sfl_flow
+|   |   |   |--- last_CreditScore >  296.00
+|   |   |   |   |--- act_2_W_Validate application <= 0.50
+|   |   |   |   |   |--- class: tau sfl_flow
+|   |   |   |   |--- act_2_W_Validate application >  0.50
+|   |   |   |   |   |--- class: tau sfl_flow
+|   |   |--- act_3_O_Returned >  0.50
+|   |   |   |--- class: tau sfl_flow
+|   |--- act_3_A_Incomplete >  0.50
+|   |   |--- n_O_Returned <= 0.50
+|   |   |   |--- elapsed_h <= 194.43
+|   |   |   |   |--- class: tau sfl_flow
+|   |   |   |--- elapsed_h >  194.43
+|   |   |   |   |--- class: tau sfl_flow
+|   |   |--- n_O_Returned >  0.50
+|   |   |   |--- n_O_Created <= 1.50
+|   |   |   |   |--- last_CreditScore <= 298.50
+|   |   |   |   |   |--- class: tau sfl_flow
+|   |   |   |   |--- last_CreditScore >  298.50
+|   |   |   |   |   |--- class: tau sfl_flow
+|   |   |   |--- n_O_Created >  1.50
+|   |   |   |   |--- n_W_Validate application <= 2.50
+|   |   |   |   |   |--- class: tau sfl_flow
+|   |   |   |   |--- n_W_Validate application >  2.50
+|   |   |   |   |   |--- class: tau sfl_flow

@@ -1,0 +1,22 @@
+|--- last_FirstWithdrawalAmount <= 0.12
+|   |--- n_events <= 17.50
+|   |   |--- last_CreditScore <= 310.00
+|   |   |   |--- class: tau sfl_flow
+|   |   |--- last_CreditScore >  310.00
+|   |   |   |--- class: tau sfl_flow
+|   |--- n_events >  17.50
+|   |   |--- case_LoanGoal_Remaining debt home <= 0.50
+|   |   |   |--- class: tau sfl_flow
+|   |   |--- case_LoanGoal_Remaining debt home >  0.50
+|   |   |   |--- class: tau sfl_flow
+|--- last_FirstWithdrawalAmount >  0.12
+|   |--- n_W_Call incomplete files <= 1.50
+|   |   |--- act_3_O_Returned <= 0.50
+|   |   |   |--- class: tau sfl_flow
+|   |   |--- act_3_O_Returned >  0.50
+|   |   |   |--- class: tau sfl_flow
+|   |--- n_W_Call incomplete files >  1.50
+|   |   |--- last_CreditScore <= 297.50
+|   |   |   |--- class: tau sfl_flow
+|   |   |--- last_CreditScore >  297.50
+|   |   |   |--- class: tau sfl_flow

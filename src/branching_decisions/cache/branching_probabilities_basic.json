@@ -1,0 +1,462 @@
+{
+  "exi_gw_skip_val_split": [
+    {
+      "transition": "sfl_flow_052_gw_skip_val_split_to_gw_cancel_bypass_join",
+      "label": null,
+      "probability": 0.2721313646295438,
+      "count": 8220,
+      "total": 30206
+    },
+    {
+      "transition": "sfl_flow_053_gw_skip_val_split_to_gw_val_join",
+      "label": null,
+      "probability": 0.7278686353704562,
+      "count": 21986,
+      "total": 30206
+    }
+  ],
+  "exi_gw_ret_loop_split": [
+    {
+      "transition": "sfl_flow_061_gw_ret_loop_split_to_gw_ret_loop_join",
+      "label": null,
+      "probability": 0.0036059359252924045,
+      "count": 78,
+      "total": 21631
+    },
+    {
+      "transition": "sfl_flow_062_gw_ret_loop_split_to_gw_ret_join",
+      "label": null,
+      "probability": 0.9963940640747075,
+      "count": 21553,
+      "total": 21631
+    }
+  ],
+  "exi_gw_end_canc1_loop_split": [
+    {
+      "transition": "sfl_flow_101_gw_end_canc1_loop_split_to_gw_end_canc1_loop_join",
+      "label": null,
+      "probability": 0.21925373134328358,
+      "count": 2938,
+      "total": 13400
+    },
+    {
+      "transition": "sfl_flow_102_gw_end_canc1_loop_split_to_gw_end_canc1_join",
+      "label": null,
+      "probability": 0.7807462686567164,
+      "count": 10462,
+      "total": 13400
+    }
+  ],
+  "exi_gw_ret_skip_split": [
+    {
+      "transition": "sfl_flow_057_gw_ret_skip_split_to_gw_ret_join",
+      "label": null,
+      "probability": 0.44775545762017016,
+      "count": 17475,
+      "total": 39028
+    },
+    {
+      "transition": "sfl_flow_058_gw_ret_skip_split_to_gw_ret_loop_join",
+      "label": null,
+      "probability": 0.5522445423798299,
+      "count": 21553,
+      "total": 39028
+    }
+  ],
+  "exi_gw_reoff_canc_loop_split": [
+    {
+      "transition": "sfl_flow_076_gw_reoff_canc_loop_split_to_gw_reoff_canc_loop_join",
+      "label": null,
+      "probability": 0.2465753424657534,
+      "count": 18,
+      "total": 73
+    },
+    {
+      "transition": "sfl_flow_077_gw_reoff_canc_loop_split_to_gw_reoff_canc_join",
+      "label": null,
+      "probability": 0.7534246575342466,
+      "count": 55,
+      "total": 73
+    }
+  ],
+  "exi_gw_val_branch_split": [
+    {
+      "transition": "sfl_flow_064_gw_val_branch_split_to_gw_inc_loop_join",
+      "label": null,
+      "probability": 0.5903966383109562,
+      "count": 23042,
+      "total": 39028
+    },
+    {
+      "transition": "sfl_flow_090_gw_val_branch_split_to_gw_pre_outcome_join",
+      "label": null,
+      "probability": 0.40960336168904377,
+      "count": 15986,
+      "total": 39028
+    }
+  ],
+  "exi_gw_sent_loop_split": [
+    {
+      "transition": "sfl_flow_029_gw_sent_loop_split_to_gw_sent_loop_join",
+      "label": null,
+      "probability": 0.08520671126219981,
+      "count": 3108,
+      "total": 36476
+    },
+    {
+      "transition": "sfl_flow_030_gw_sent_loop_split_to_gw_sent_join",
+      "label": null,
+      "probability": 0.9147932887378002,
+      "count": 33368,
+      "total": 36476
+    }
+  ],
+  "exi_gw_batch_offer_split": [
+    {
+      "transition": "sfl_flow_033_gw_batch_offer_split_to_gw_offer_join",
+      "label": null,
+      "probability": 0.1293607294074863,
+      "count": 4980,
+      "total": 38497
+    },
+    {
+      "transition": "sfl_flow_034_gw_batch_offer_split_to_gw_call_join",
+      "label": null,
+      "probability": 0.83684442943606,
+      "count": 32216,
+      "total": 38497
+    },
+    {
+      "transition": "sfl_flow_035_gw_batch_offer_split_to_gw_early_cancel_join",
+      "label": null,
+      "probability": 0.03379484115645375,
+      "count": 1301,
+      "total": 38497
+    }
+  ],
+  "exi_gw_sent_split": [
+    {
+      "transition": "sfl_flow_026_gw_sent_split_to_gw_sent_loop_join",
+      "label": null,
+      "probability": 0.8667688391303219,
+      "count": 33368,
+      "total": 38497
+    },
+    {
+      "transition": "sfl_flow_031_gw_sent_split_to_gw_sent_join",
+      "label": null,
+      "probability": 0.13323116086967815,
+      "count": 5129,
+      "total": 38497
+    }
+  ],
+  "exi_gw_inc_after_split": [
+    {
+      "transition": "sfl_flow_068_gw_inc_after_split_to_gw_inc_loop_join",
+      "label": null,
+      "probability": 0.00013018008244738554,
+      "count": 3,
+      "total": 23045
+    },
+    {
+      "transition": "sfl_flow_069_gw_inc_after_split_to_gw_reoffer_split",
+      "label": null,
+      "probability": 0.7395096550227815,
+      "count": 17042,
+      "total": 23045
+    },
+    {
+      "transition": "sfl_flow_091_gw_inc_after_split_to_gw_pre_outcome_join",
+      "label": null,
+      "probability": 0.2603601648947711,
+      "count": 6000,
+      "total": 23045
+    }
+  ],
+  "exi_gw_end_canc1_skip_split": [
+    {
+      "transition": "sfl_flow_097_gw_end_canc1_skip_split_to_gw_end_canc1_join",
+      "label": null,
+      "probability": 0.011526832955404385,
+      "count": 122,
+      "total": 10584
+    },
+    {
+      "transition": "sfl_flow_098_gw_end_canc1_skip_split_to_gw_end_canc1_loop_join",
+      "label": null,
+      "probability": 0.9884731670445956,
+      "count": 10462,
+      "total": 10584
+    }
+  ],
+  "exi_gw_end_canc2_loop_split": [
+    {
+      "transition": "sfl_flow_113_gw_end_canc2_loop_split_to_gw_end_canc2_loop_join",
+      "label": null,
+      "probability": 0.23543605653223026,
+      "count": 1366,
+      "total": 5802
+    },
+    {
+      "transition": "sfl_flow_114_gw_end_canc2_loop_split_to_gw_end_canc2_join",
+      "label": null,
+      "probability": 0.7645639434677697,
+      "count": 4436,
+      "total": 5802
+    }
+  ],
+  "exi_gw_reoff_ret_split": [
+    {
+      "transition": "sfl_flow_085_gw_reoff_ret_split_to_gw_reoff_ret_join",
+      "label": null,
+      "probability": 0.7061224489795919,
+      "count": 1211,
+      "total": 1715
+    },
+    {
+      "transition": "t_returned_2",
+      "label": "O_Returned",
+      "probability": 0.2938775510204082,
+      "count": 504,
+      "total": 1715
+    }
+  ],
+  "exi_gw_reoffer_split": [
+    {
+      "transition": "sfl_flow_070_gw_reoffer_split_to_gw_reoffer_join",
+      "label": null,
+      "probability": 0.8993662715643704,
+      "count": 15327,
+      "total": 17042
+    },
+    {
+      "transition": "sfl_flow_071_gw_reoffer_split_to_gw_reoff_canc_skip_split",
+      "label": null,
+      "probability": 0.10063372843562962,
+      "count": 1715,
+      "total": 17042
+    }
+  ],
+  "exi_gw_off_canc_skip_split": [
+    {
+      "transition": "sfl_flow_043_gw_off_canc_skip_split_to_gw_off_canc_join",
+      "label": null,
+      "probability": 0.8456175298804781,
+      "count": 1698,
+      "total": 2008
+    },
+    {
+      "transition": "sfl_flow_044_gw_off_canc_skip_split_to_gw_off_canc_loop_join",
+      "label": null,
+      "probability": 0.15438247011952191,
+      "count": 310,
+      "total": 2008
+    }
+  ],
+  "exi_gw_off_canc_loop_split": [
+    {
+      "transition": "sfl_flow_047_gw_off_canc_loop_split_to_gw_off_canc_loop_join",
+      "label": null,
+      "probability": 0.31263858093126384,
+      "count": 141,
+      "total": 451
+    },
+    {
+      "transition": "sfl_flow_048_gw_off_canc_loop_split_to_gw_off_canc_join",
+      "label": null,
+      "probability": 0.6873614190687362,
+      "count": 310,
+      "total": 451
+    }
+  ],
+  "exi_gw_sub_split": [
+    {
+      "transition": "sfl_flow_003_gw_sub_split_to_gw_sub_join",
+      "label": null,
+      "probability": 0.35183598336983085,
+      "count": 11086,
+      "total": 31509
+    },
+    {
+      "transition": "t_submitted",
+      "label": "A_Submitted",
+      "probability": 0.6481640166301692,
+      "count": 20423,
+      "total": 31509
+    }
+  ],
+  "exi_gw_post_call_branch": [
+    {
+      "transition": "sfl_flow_041_gw_post_call_branch_to_gw_early_cancel_join",
+      "label": null,
+      "probability": 0.0009950248756218905,
+      "count": 2,
+      "total": 2010
+    },
+    {
+      "transition": "sfl_flow_042_gw_post_call_branch_to_gw_off_canc_skip_split",
+      "label": null,
+      "probability": 0.9990049751243781,
+      "count": 2008,
+      "total": 2010
+    }
+  ],
+  "exi_gw_call_split": [
+    {
+      "transition": "sfl_flow_038_gw_call_split_to_gw_call_join",
+      "label": null,
+      "probability": 0.00024826216484607745,
+      "count": 8,
+      "total": 32224
+    },
+    {
+      "transition": "sfl_flow_040_gw_call_split_to_gw_post_call_branch",
+      "label": null,
+      "probability": 0.06237586891757696,
+      "count": 2010,
+      "total": 32224
+    },
+    {
+      "transition": "t_complete",
+      "label": "A_Complete",
+      "probability": 0.937375868917577,
+      "count": 30206,
+      "total": 32224
+    }
+  ],
+  "exi_gw_outcome_split": [
+    {
+      "transition": "sfl_flow_094_gw_outcome_split_to_gw_cancel_entry_join",
+      "label": null,
+      "probability": 0.048257982352406074,
+      "count": 1061,
+      "total": 21986
+    },
+    {
+      "transition": "t_a_denied",
+      "label": "A_Denied",
+      "probability": 0.16815246065678158,
+      "count": 3697,
+      "total": 21986
+    },
+    {
+      "transition": "t_o_accepted",
+      "label": "O_Accepted",
+      "probability": 0.7835895569908123,
+      "count": 17228,
+      "total": 21986
+    }
+  ],
+  "exi_gw_comp_skip_split": [
+    {
+      "transition": "sfl_flow_012_gw_comp_skip_split_to_gw_comp_skip_join",
+      "label": null,
+      "probability": 0.0612523406010981,
+      "count": 1930,
+      "total": 31509
+    },
+    {
+      "transition": "sfl_flow_013_gw_comp_skip_split_to_gw_comp_join",
+      "label": null,
+      "probability": 0.9387476593989019,
+      "count": 29579,
+      "total": 31509
+    }
+  ],
+  "exi_gw_reoff_sent_split": [
+    {
+      "transition": "sfl_flow_081_gw_reoff_sent_split_to_gw_reoff_sent_join",
+      "label": null,
+      "probability": 0.5055393586005831,
+      "count": 867,
+      "total": 1715
+    },
+    {
+      "transition": "t_sent_2",
+      "label": "O_Sent (mail and online)",
+      "probability": 0.4944606413994169,
+      "count": 848,
+      "total": 1715
+    }
+  ],
+  "exi_gw_comp_split": [
+    {
+      "transition": "sfl_flow_016_gw_comp_split_to_gw_comp_join",
+      "label": null,
+      "probability": 0.007349486542720988,
+      "count": 219,
+      "total": 29798
+    },
+    {
+      "transition": "sfl_flow_017_gw_comp_split_to_gw_comp_skip_join",
+      "label": null,
+      "probability": 0.9926505134572791,
+      "count": 29579,
+      "total": 29798
+    }
+  ],
+  "exi_gw_refused_split": [
+    {
+      "transition": "sfl_flow_119_gw_refused_split_to_gw_refused_join",
+      "label": null,
+      "probability": 0.2083511777301927,
+      "count": 973,
+      "total": 4670
+    },
+    {
+      "transition": "sfl_flow_122_gw_refused_split_to_gw_end_join",
+      "label": null,
+      "probability": 0.7916488222698073,
+      "count": 3697,
+      "total": 4670
+    }
+  ],
+  "exi_gw_reoff_canc_skip_split": [
+    {
+      "transition": "sfl_flow_072_gw_reoff_canc_skip_split_to_gw_reoff_canc_join",
+      "label": null,
+      "probability": 0.967930029154519,
+      "count": 1660,
+      "total": 1715
+    },
+    {
+      "transition": "sfl_flow_073_gw_reoff_canc_skip_split_to_gw_reoff_canc_loop_join",
+      "label": null,
+      "probability": 0.03206997084548105,
+      "count": 55,
+      "total": 1715
+    }
+  ],
+  "exi_gw_leads_split": [
+    {
+      "transition": "sfl_flow_008_gw_leads_split_to_gw_leads_join",
+      "label": null,
+      "probability": 0.0011249144086862956,
+      "count": 23,
+      "total": 20446
+    },
+    {
+      "transition": "sfl_flow_009_gw_leads_split_to_gw_sub_join",
+      "label": null,
+      "probability": 0.9988750855913137,
+      "count": 20423,
+      "total": 20446
+    }
+  ],
+  "exi_gw_end_canc2_skip_split": [
+    {
+      "transition": "sfl_flow_109_gw_end_canc2_skip_split_to_gw_end_canc2_join",
+      "label": null,
+      "probability": 0.7425121894590202,
+      "count": 12792,
+      "total": 17228
+    },
+    {
+      "transition": "sfl_flow_110_gw_end_canc2_skip_split_to_gw_end_canc2_loop_join",
+      "label": null,
+      "probability": 0.2574878105409798,
+      "count": 4436,
+      "total": 17228
+    }
+  ]
+}

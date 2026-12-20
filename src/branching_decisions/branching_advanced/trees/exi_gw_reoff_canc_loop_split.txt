@@ -1,0 +1,7 @@
+|--- n_O_Sent (mail and online) <= 1.50
+|   |--- elapsed_h <= 350.65
+|   |   |--- class: tau sfl_flow
+|   |--- elapsed_h >  350.65
+|   |   |--- class: tau sfl_flow
+|--- n_O_Sent (mail and online) >  1.50
+|   |--- class: tau sfl_flow
