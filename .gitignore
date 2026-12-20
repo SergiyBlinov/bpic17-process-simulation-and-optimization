@@ -242,3 +242,7 @@ __marimo__/
 # Case arrival artifacts (1.2)
 src/case_arrivals/artifacts/*
 !src/case_arrivals/artifacts/.gitkeep
+
+# Processing time artifacts (1.3)
+src/processing_times/artifacts/*
+!src/processing_times/artifacts/.gitkeep
