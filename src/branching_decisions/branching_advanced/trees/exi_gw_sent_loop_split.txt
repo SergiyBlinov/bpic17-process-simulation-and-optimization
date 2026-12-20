@@ -1,0 +1,22 @@
+|--- n_O_Created <= 1.50
+|   |--- class: tau sfl_flow
+|--- n_O_Created >  1.50
+|   |--- n_O_Sent (mail and online) <= 1.50
+|   |   |--- last_CreditScore <= 598.00
+|   |   |   |--- class: tau sfl_flow
+|   |   |--- last_CreditScore >  598.00
+|   |   |   |--- class: tau sfl_flow
+|   |--- n_O_Sent (mail and online) >  1.50
+|   |   |--- n_O_Created <= 3.50
+|   |   |   |--- n_O_Create Offer <= 2.50
+|   |   |   |   |--- class: tau sfl_flow
+|   |   |   |--- n_O_Create Offer >  2.50
+|   |   |   |   |--- n_O_Sent (mail and online) <= 2.50
+|   |   |   |   |   |--- class: tau sfl_flow
+|   |   |   |   |--- n_O_Sent (mail and online) >  2.50
+|   |   |   |   |   |--- class: tau sfl_flow
+|   |   |--- n_O_Created >  3.50
+|   |   |   |--- n_O_Sent (mail and online) <= 3.50
+|   |   |   |   |--- class: tau sfl_flow
+|   |   |   |--- n_O_Sent (mail and online) >  3.50
+|   |   |   |   |--- class: tau sfl_flow

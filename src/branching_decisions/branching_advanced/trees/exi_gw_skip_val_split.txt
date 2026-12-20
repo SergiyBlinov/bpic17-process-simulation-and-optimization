@@ -1,0 +1,34 @@
+|--- last_CreditScore <= 297.00
+|   |--- case_ApplicationType_Limit raise <= 0.50
+|   |   |--- act_2_W_Call after offers <= 0.50
+|   |   |   |--- class: tau sfl_flow
+|   |   |--- act_2_W_Call after offers >  0.50
+|   |   |   |--- last_FirstWithdrawalAmount <= 111.50
+|   |   |   |   |--- last_OfferedAmount <= 10350.00
+|   |   |   |   |   |--- class: tau sfl_flow
+|   |   |   |   |--- last_OfferedAmount >  10350.00
+|   |   |   |   |   |--- class: tau sfl_flow
+|   |   |   |--- last_FirstWithdrawalAmount >  111.50
+|   |   |   |   |--- last_FirstWithdrawalAmount <= 4999.50
+|   |   |   |   |   |--- class: tau sfl_flow
+|   |   |   |   |--- last_FirstWithdrawalAmount >  4999.50
+|   |   |   |   |   |--- class: tau sfl_flow
+|   |--- case_ApplicationType_Limit raise >  0.50
+|   |   |--- last_FirstWithdrawalAmount <= 1.00
+|   |   |   |--- last_OfferedAmount <= 8750.00
+|   |   |   |   |--- class: tau sfl_flow
+|   |   |   |--- last_OfferedAmount >  8750.00
+|   |   |   |   |--- last_OfferedAmount <= 23950.00
+|   |   |   |   |   |--- class: tau sfl_flow
+|   |   |   |   |--- last_OfferedAmount >  23950.00
+|   |   |   |   |   |--- class: tau sfl_flow
+|   |   |--- last_FirstWithdrawalAmount >  1.00
+|   |   |   |--- last_NumberOfTerms <= 126.50
+|   |   |   |   |--- class: tau sfl_flow
+|   |   |   |--- last_NumberOfTerms >  126.50
+|   |   |   |   |--- elapsed_h <= 5.41
+|   |   |   |   |   |--- class: tau sfl_flow
+|   |   |   |   |--- elapsed_h >  5.41
+|   |   |   |   |   |--- class: tau sfl_flow
+|--- last_CreditScore >  297.00
+|   |--- class: tau sfl_flow

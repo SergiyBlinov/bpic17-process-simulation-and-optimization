@@ -1,0 +1,4 @@
+|--- last_CreditScore <= 613.00
+|   |--- class: tau sfl_flow
+|--- last_CreditScore >  613.00
+|   |--- class: tau sfl_flow

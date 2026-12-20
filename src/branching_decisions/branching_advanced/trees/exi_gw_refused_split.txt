@@ -1,0 +1,19 @@
+|--- n_O_Created <= 1.50
+|   |--- act_2_A_Denied <= 0.50
+|   |   |--- class: tau sfl_flow
+|   |--- act_2_A_Denied >  0.50
+|   |   |--- elapsed_h <= 648.66
+|   |   |   |--- class: tau sfl_flow
+|   |   |--- elapsed_h >  648.66
+|   |   |   |--- class: tau sfl_flow
+|--- n_O_Created >  1.50
+|   |--- act_2_A_Denied <= 0.50
+|   |   |--- n_O_Created <= 2.50
+|   |   |   |--- class: tau sfl_flow
+|   |   |--- n_O_Created >  2.50
+|   |   |   |--- class: tau sfl_flow
+|   |--- act_2_A_Denied >  0.50
+|   |   |--- n_O_Sent (mail and online) <= 1.50
+|   |   |   |--- class: tau sfl_flow
+|   |   |--- n_O_Sent (mail and online) >  1.50
+|   |   |   |--- class: tau sfl_flow

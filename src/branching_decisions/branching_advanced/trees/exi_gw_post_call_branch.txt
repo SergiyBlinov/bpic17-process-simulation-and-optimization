@@ -1,0 +1,7 @@
+|--- n_W_Call after offers <= 1.50
+|   |--- class: tau sfl_flow
+|--- n_W_Call after offers >  1.50
+|   |--- last_NumberOfTerms <= 100.00
+|   |   |--- class: tau sfl_flow
+|   |--- last_NumberOfTerms >  100.00
+|   |   |--- class: tau sfl_flow

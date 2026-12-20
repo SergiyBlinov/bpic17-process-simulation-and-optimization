@@ -1,0 +1,10 @@
+|--- last_CreditScore <= 624.00
+|   |--- case_ApplicationType_New credit <= 0.50
+|   |   |--- class: tau sfl_flow
+|   |--- case_ApplicationType_New credit >  0.50
+|   |   |--- class: tau sfl_flow
+|--- last_CreditScore >  624.00
+|   |--- last_CreditScore <= 995.50
+|   |   |--- class: tau sfl_flow
+|   |--- last_CreditScore >  995.50
+|   |   |--- class: tau sfl_flow

@@ -1,0 +1,7 @@
+|--- last_CreditScore <= 297.00
+|   |--- case_ApplicationType_New credit <= 0.50
+|   |   |--- class: A_Complete
+|   |--- case_ApplicationType_New credit >  0.50
+|   |   |--- class: A_Complete
+|--- last_CreditScore >  297.00
+|   |--- class: A_Complete

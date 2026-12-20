@@ -1,0 +1,34 @@
+|--- n_O_Created <= 2.50
+|   |--- n_O_Created <= 1.50
+|   |   |--- class: tau sfl_flow
+|   |--- n_O_Created >  1.50
+|   |   |--- last_CreditScore <= 296.00
+|   |   |   |--- act_3_A_Pending <= 0.50
+|   |   |   |   |--- elapsed_h <= 885.54
+|   |   |   |   |   |--- class: tau sfl_flow
+|   |   |   |   |--- elapsed_h >  885.54
+|   |   |   |   |   |--- class: tau sfl_flow
+|   |   |   |--- act_3_A_Pending >  0.50
+|   |   |   |   |--- class: tau sfl_flow
+|   |   |--- last_CreditScore >  296.00
+|   |   |   |--- class: tau sfl_flow
+|--- n_O_Created >  2.50
+|   |--- n_O_Cancelled <= 1.50
+|   |   |--- n_O_Sent (mail and online) <= 2.50
+|   |   |   |--- class: tau sfl_flow
+|   |   |--- n_O_Sent (mail and online) >  2.50
+|   |   |   |--- class: tau sfl_flow
+|   |--- n_O_Cancelled >  1.50
+|   |   |--- n_O_Created <= 3.50
+|   |   |   |--- n_A_Complete <= 0.50
+|   |   |   |   |--- class: tau sfl_flow
+|   |   |   |--- n_A_Complete >  0.50
+|   |   |   |   |--- class: tau sfl_flow
+|   |   |--- n_O_Created >  3.50
+|   |   |   |--- n_O_Cancelled <= 2.50
+|   |   |   |   |--- class: tau sfl_flow
+|   |   |   |--- n_O_Cancelled >  2.50
+|   |   |   |   |--- n_O_Create Offer <= 4.50
+|   |   |   |   |   |--- class: tau sfl_flow
+|   |   |   |   |--- n_O_Create Offer >  4.50
+|   |   |   |   |   |--- class: tau sfl_flow

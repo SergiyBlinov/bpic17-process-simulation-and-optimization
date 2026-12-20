@@ -1,0 +1,88 @@
+|--- act_1_O_Created <= 0.50
+|   |--- n_W_Call after offers <= 0.50
+|   |   |--- n_O_Sent (mail and online) <= 2.50
+|   |   |   |--- act_2_O_Created <= 0.50
+|   |   |   |   |--- last_NumberOfTerms <= 79.50
+|   |   |   |   |   |--- class: tau sfl_flow
+|   |   |   |   |--- last_NumberOfTerms >  79.50
+|   |   |   |   |   |--- class: tau sfl_flow
+|   |   |   |--- act_2_O_Created >  0.50
+|   |   |   |   |--- class: tau sfl_flow
+|   |   |--- n_O_Sent (mail and online) >  2.50
+|   |   |   |--- last_FirstWithdrawalAmount <= 24.00
+|   |   |   |   |--- last_NumberOfTerms <= 84.50
+|   |   |   |   |   |--- class: tau sfl_flow
+|   |   |   |   |--- last_NumberOfTerms >  84.50
+|   |   |   |   |   |--- class: tau sfl_flow
+|   |   |   |--- last_FirstWithdrawalAmount >  24.00
+|   |   |   |   |--- class: tau sfl_flow
+|   |--- n_W_Call after offers >  0.50
+|   |   |--- last_CreditScore <= 306.00
+|   |   |   |--- n_O_Created <= 2.50
+|   |   |   |   |--- n_O_Cancelled <= 0.50
+|   |   |   |   |   |--- class: tau sfl_flow
+|   |   |   |   |--- n_O_Cancelled >  0.50
+|   |   |   |   |   |--- class: tau sfl_flow
+|   |   |   |--- n_O_Created >  2.50
+|   |   |   |   |--- elapsed_h <= 376.28
+|   |   |   |   |   |--- class: tau sfl_flow
+|   |   |   |   |--- elapsed_h >  376.28
+|   |   |   |   |   |--- class: tau sfl_flow
+|   |   |--- last_CreditScore >  306.00
+|   |   |   |--- n_events <= 13.50
+|   |   |   |   |--- n_O_Cancelled <= 0.50
+|   |   |   |   |   |--- class: tau sfl_flow
+|   |   |   |   |--- n_O_Cancelled >  0.50
+|   |   |   |   |   |--- class: tau sfl_flow
+|   |   |   |--- n_events >  13.50
+|   |   |   |   |--- n_events <= 17.50
+|   |   |   |   |   |--- class: tau sfl_flow
+|   |   |   |   |--- n_events >  17.50
+|   |   |   |   |   |--- class: tau sfl_flow
+|--- act_1_O_Created >  0.50
+|   |--- case_LoanGoal_Unknown <= 0.50
+|   |   |--- n_W_Call after offers <= 0.50
+|   |   |   |--- elapsed_h <= 0.11
+|   |   |   |   |--- last_CreditScore <= 322.50
+|   |   |   |   |   |--- class: tau sfl_flow
+|   |   |   |   |--- last_CreditScore >  322.50
+|   |   |   |   |   |--- class: tau sfl_flow
+|   |   |   |--- elapsed_h >  0.11
+|   |   |   |   |--- act_3_O_Created <= 0.50
+|   |   |   |   |   |--- class: tau sfl_flow
+|   |   |   |   |--- act_3_O_Created >  0.50
+|   |   |   |   |   |--- class: tau sfl_flow
+|   |   |--- n_W_Call after offers >  0.50
+|   |   |   |--- n_O_Create Offer <= 2.50
+|   |   |   |   |--- elapsed_h <= 240.87
+|   |   |   |   |   |--- class: tau sfl_flow
+|   |   |   |   |--- elapsed_h >  240.87
+|   |   |   |   |   |--- class: tau sfl_flow
+|   |   |   |--- n_O_Create Offer >  2.50
+|   |   |   |   |--- act_3_W_Call after offers <= 0.50
+|   |   |   |   |   |--- class: tau sfl_flow
+|   |   |   |   |--- act_3_W_Call after offers >  0.50
+|   |   |   |   |   |--- class: tau sfl_flow
+|   |--- case_LoanGoal_Unknown >  0.50
+|   |   |--- last_CreditScore <= 637.00
+|   |   |   |--- case_ApplicationType_Limit raise <= 0.50
+|   |   |   |   |--- elapsed_h <= 0.07
+|   |   |   |   |   |--- class: tau sfl_flow
+|   |   |   |   |--- elapsed_h >  0.07
+|   |   |   |   |   |--- class: tau sfl_flow
+|   |   |   |--- case_ApplicationType_Limit raise >  0.50
+|   |   |   |   |--- last_OfferedAmount <= 15250.00
+|   |   |   |   |   |--- class: tau sfl_flow
+|   |   |   |   |--- last_OfferedAmount >  15250.00
+|   |   |   |   |   |--- class: tau sfl_flow
+|   |   |--- last_CreditScore >  637.00
+|   |   |   |--- elapsed_h <= 0.27
+|   |   |   |   |--- last_OfferedAmount <= 11800.00
+|   |   |   |   |   |--- class: tau sfl_flow
+|   |   |   |   |--- last_OfferedAmount >  11800.00
+|   |   |   |   |   |--- class: tau sfl_flow
+|   |   |   |--- elapsed_h >  0.27
+|   |   |   |   |--- last_MonthlyCost <= 264.19
+|   |   |   |   |   |--- class: tau sfl_flow
+|   |   |   |   |--- last_MonthlyCost >  264.19
+|   |   |   |   |   |--- class: tau sfl_flow
