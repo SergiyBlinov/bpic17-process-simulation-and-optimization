@@ -3,7 +3,8 @@
 This is the implementation of section 1.5 Branching Decision.
 
 AUTHOR: Milena Fernanda Rivera Hernández
-OBJECTIVE: Build a model that makes the branching decisions at a decision point depend on explicit probabilities.
+OBJECTIVE: Build a model that makes the branching decisions at a decision point
+           depend on explicit probabilities.
 VERSION DATE: 20/12/2026
 """
 
@@ -15,6 +16,7 @@ import math
 import random
 import re
 import struct
+import warnings
 from collections import Counter
 from pathlib import Path
 from typing import Any, Callable, Mapping
@@ -40,7 +42,9 @@ def _missing(v: Any) -> bool:
     return v is None or (isinstance(v, float) and math.isnan(v))
 
 def _f32(x: float) -> float:
-    """Rounds to float32 like scikit-learn does before comparing with a threshold."""
+    """
+    Rounds to float32 like scikit-learn does before comparing with a threshold.
+    """
     try:
         return struct.unpack("f", struct.pack("f", x))[0]
     except OverflowError:
@@ -51,8 +55,11 @@ def _normalize(w: list[float]) -> list[float]:
     return [x / s for x in w] if s > 0 else [1.0 / len(w)] * len(w)
 
 def _leaf(tree: dict, feat: Mapping[str, Any]) -> dict:
-    """Walks a tree exported by the advanced notebook down to its leaf. Same rules as in training: a numeric feature that
-    was never observed counts as -1; a categorical feature that is missing or different from the value goes left."""
+    """
+    Walks a tree exported by the advanced notebook down to its leaf. 
+    Same rules as in training: a numeric feature that was never observed counts as -1.
+    A categorical feature that is missing or different from the value goes left.
+    """
     node = tree
     while "p" not in node:
         v = feat.get(node["feature"])
@@ -71,10 +78,40 @@ def _leaf(tree: dict, feat: Mapping[str, Any]) -> dict:
 # Attributes
 
 class AttributeSampler:
-    """Samples the event attributes of an activity from the distributions learned from the event log."""
+    """
+    Samples attributes from the distributions learned from the event log: 
+    the event attributes of an activity ({activity: {attribute: distribution}}) and, 
+    optionally, the attributes of a whole case. The case attributes are stored
+    under the reserved key "__case__" as {"attrs": [...], "rows": [[...], ...]}: rows of real cases, 
+    so that a case is sampled jointly (LoanGoal, ApplicationType and RequestedAmount keep their correlations).
+    """
 
-    def __init__(self, spec: Mapping[str, Mapping[str, Mapping[str, Any]]]):
-        self.spec = spec
+    CASE_KEY = "__case__"
+
+    def __init__(self, spec: Mapping[str, Any]):
+        self.case_spec = spec.get(self.CASE_KEY)
+        self.spec = {a: d for a, d in spec.items() if a != self.CASE_KEY}
+
+    def sample_case(self, rng: random.Random, given: Mapping[str, Any] | None = None) -> dict[str, Any]:
+        """sample_case
+        Draws the attributes of a new case: one real case of the log, chosen uniformly among the ones that agree with the
+        attributes the case already has (given), if any of them does; otherwise among all of them.
+        -------
+        Params:
+            - rng (random.Random): Random generator.
+            - given (Mapping | None): Case attributes that are already set (they are not overwritten by the caller).
+        -------
+        Return:
+            - dict[str, Any]: Case attributes ({} if attributes.json has no case attributes). Missing values are left out.
+        """
+        if not self.case_spec or not self.case_spec.get("rows"):
+            return {}
+        attrs, rows = self.case_spec["attrs"], self.case_spec["rows"]
+        fixed = [(i, given[a]) for i, a in enumerate(attrs) if given and a in given]
+        if fixed:
+            rows = [r for r in rows if all(r[i] == v for i, v in fixed)] or rows
+        row = rng.choice(rows)
+        return {a: v for a, v in zip(self.case_spec["attrs"], row) if v is not None}
 
     @classmethod
     def from_json(cls, path: str | Path) -> "AttributeSampler":
@@ -129,14 +166,15 @@ class _CaseState:
 
 class BranchingModelImpl:
     """Branching model.
-        mode='basic': static probabilities. 
-        mode='advanced': decision trees (+ attribute sampling).
+        mode='basic': static probabilities.
+        mode='advanced': decision trees.
+        Attribute sampling (sample_attributes) is available in both modes whenever attributes_json is given.
     """
 
     def __init__(self, mode: str = "advanced", probabilities_json: str | Path | None = None,
                  trees_json: str | Path | None = None, attributes_json: str | Path | None = None, *,
                  seed: int | None = None, concurrency: str = "silent_first", time_unit_s: float = 1.0,
-                 leaf_smoothing: float = 0.0, update_case_attributes: bool = True, track_choices: bool = True,
+                 leaf_smoothing: float = 0.0, update_case_attributes: bool = True, track_choices: bool = True, sample_case_attributes: bool = True,
                  start_time_fn: Callable[[Case], float | None] | None = None):
         """__init__
         Params:
@@ -144,7 +182,8 @@ class BranchingModelImpl:
                   and only used for decision points that are missing in the JSON).
             - probabilities_json (str | Path | None): branching_probabilities_basic.json of the basic notebook.
             - trees_json (str | Path | None): branch_trees.json of the advanced notebook.
-            - attributes_json (str | Path | None): attributes.json of the advanced notebook (event attributes, optional).
+            - attributes_json (str | Path | None): attributes.json of the advanced notebook (event attributes per activity and the
+                                                   '__case__' rows of real cases; optional, works in both modes).
             - seed (int | None): Seed of the random generator.
             - concurrency (str): Order of independent enabled transitions (different decision points or no decision):
                   'silent_first' (silent transitions that are not decisions first, else random), 'uniform' or 'first'.
@@ -152,6 +191,8 @@ class BranchingModelImpl:
             - leaf_smoothing (float): Pseudo-count of the static probabilities added to every leaf (0 = as trained).
             - update_case_attributes (bool): sample_attributes also writes the values in case.attributes.
             - track_choices (bool): choose_transition records the returned transition in the case history.
+            - sample_case_attributes (bool): The first time the model sees a case it draws its case attributes
+                  (attributes.json, key '__case__') into case.attributes, only the ones the case does not have yet.
             - start_time_fn (Callable | None): Start time of a case without .start_time.
         """
         if mode not in ("basic", "advanced"):
@@ -161,11 +202,13 @@ class BranchingModelImpl:
         self.mode, self.concurrency, self.leaf_smoothing = mode, concurrency, float(leaf_smoothing)
         self.time_unit_s, self.update_case_attributes = float(time_unit_s), update_case_attributes
         self.track_choices, self.start_time_fn = track_choices, start_time_fn
+        self.auto_case_attributes = sample_case_attributes
         self.rng = random.Random(seed)
         self._dps: dict[str, dict[str, Any]] = {}      # decision point -> {branches, pos, prior, tree}
         self._t2dps: dict[str, list[str]] = {}         # transition name -> decision points it belongs to
         self._plan: list[tuple[str, str, Any]] = []
         self._states: dict[Any, _CaseState] = {}
+        # attribute sampling is independent of the branching mode: it works in 'basic' and in 'advanced'
         self.attributes = AttributeSampler.from_json(attributes_json) if attributes_json else None
 
         if mode == "basic":
@@ -181,9 +224,55 @@ class BranchingModelImpl:
                 self._add_dp(dp, d["branches"], d["prior"], d.get("tree"))
             if probabilities_json is not None: # decision points that the JSON does not have
                 self._load_probabilities_json(probabilities_json, only_missing=True)
+            self._warn_missing_features()
 
     # Loading
+    def _warn_missing_features(self) -> None:
+        """_warn_missing_features
+        Warns when the trees use features that this model cannot produce by itself:
+          - event attributes (last_<attr>) come only from sample_attributes, so they need attributes.json to have a
+            distribution for them (per activity).
+          - case attributes (case_<attr>) are sampled by this model from the '__case__' section of attributes.json (and
+            never overwrite what the simulator has already set in case.attributes). If that section is missing or does not
+            include one of them, the simulator must set it in case.attributes when it spawns the case.
+        Otherwise they count as 'never observed' (-1 / missing) and the trees silently route every case through the same
+        branch.
+        """
+        cs = self.attributes.case_spec if self.attributes else None
+        used_case = {arg for c, kind, arg in self._plan if kind == "case"}
+        missing_case = sorted(used_case - set(cs["attrs"] if cs else []))
+        if missing_case:
+            warnings.warn(f"The trees use the case attributes {missing_case} but attributes_json does not sample them "
+                          f"('__case__' section): the simulator must set them in case.attributes when it spawns the case.")
+        used = {arg for c, kind, arg in self._plan if kind == "last"}
+        known = {a for acts in (self.attributes.spec.values() if self.attributes else []) for a in acts}
+        missing = sorted(used - known)
+        if missing:
+            warnings.warn(f"The trees use the event attributes {missing} but attributes_json does not provide them: "
+                          f"last_<attr> will always be missing (-1).")
+
+    def validate(self, transitions: list[Transition], strict: bool = True) -> list[str]:
+        """validate
+        Checks that every branch of the loaded decision points exists in the simulator's net (same names as the Petri net of
+        the notebooks). A name that does not match is NOT an error at run time: the transition just stops being a decision
+        and is chosen uniformly, so call this once at start-up.
+        -------
+        Params:
+            - transitions (list[Transition]): All transitions of the simulator's net.
+            - strict (bool): Raise ValueError if some branch is missing. Defaults to True.
+        -------
+        Return:
+            - list[str]: Branch names of the JSON files that are not in the net (empty if everything matches).
+        """
+        names = {_name(t) for t in transitions}
+        missing = sorted(set(self._t2dps) - names)
+        if missing and strict:
+            raise ValueError(f"{len(missing)} branches are not transitions of the net, e.g. {missing[:3]}")
+        return missing
+
     def _add_dp(self, dp: str, branches: list[str], prior: list[float | None], tree: dict | None) -> None:
+        if prior is None: # the advanced notebook may export prior=None for a decision point never reached in the log
+            prior = [None] * len(branches)
         p = [float("nan") if x is None else float(x) for x in prior]
         if any(math.isnan(x) for x in p) or sum(p) <= 0: # never reached in the log: uniform
             p = [1.0] * len(branches)
@@ -193,7 +282,9 @@ class BranchingModelImpl:
             self._t2dps.setdefault(b, []).append(dp)
 
     def _load_probabilities_json(self, path: str | Path, only_missing: bool = False) -> None:
-        """Load the per-decision branch lists exported by branching_basic_.ipynb."""
+        """
+        Load the per-decision branch lists exported by branching_basic_.ipynb.
+        """
         data = json.loads(Path(path).read_text(encoding="utf-8"))
         for dp, rows in data.items():
             if only_missing and dp in self._dps:
@@ -206,8 +297,10 @@ class BranchingModelImpl:
 
     @staticmethod
     def _feature_plan(feature_cols: list[str]) -> list[tuple[str, str, Any]]:
-        """How each raw feature is computed from the case state (names as built by the advanced notebook):
-        case_<attr>, act_<i> (act_1 = last activity), n_events, elapsed_h, n_<activity>, last_<attr>."""
+        """
+        How each raw feature is computed from the case state (names as built by the advanced notebook):
+        case_<attr>, act_<i> (act_1 = last activity), n_events, elapsed_h, n_<activity>, last_<attr>.
+        """
         plan = []
         for c in feature_cols:
             if c == "n_events":
@@ -242,7 +335,28 @@ class BranchingModelImpl:
             if t0 is None:
                 t0 = next((getattr(case, a) for a in ("start_time", "arrival_time") if getattr(case, a, None) is not None), now)
             st = self._states[k] = _CaseState(float(t0))
+            if self.auto_case_attributes: # the case is new: its case attributes must exist before the first decision
+                self.sample_case_attributes(case)
         return st
+
+    def sample_case_attributes(self, case: Case) -> dict[str, Any]:
+        """sample_case_attributes
+        Samples the case attributes (spawn time) and writes in case.attributes the ones that the case does not have yet, so
+        attributes already set by the simulator are never overwritten. It is called automatically the first time the model
+        sees a case (see sample_case_attributes in the constructor); the simulator can also call it at spawn.
+        -------
+        Params:
+            - case (Case): New case.
+        -------
+        Return:
+            - dict[str, Any]: The sampled case attributes ({} without case attributes in attributes.json).
+        """
+        attrs = getattr(case, "attributes", None)
+        out = self.attributes.sample_case(self.rng, attrs if isinstance(attrs, dict) else None) if self.attributes else {}
+        if out and isinstance(attrs, dict):
+            for a, v in out.items():
+                attrs.setdefault(a, v)
+        return out
 
     def forget(self, case: Case) -> None:
         """forget
@@ -285,6 +399,13 @@ class BranchingModelImpl:
             st.t_last = current_time
 
     def _features(self, case: Case, st: _CaseState) -> dict[str, Any]:
+        """
+        Raw features of the case, as built by the advanced notebook. 
+        
+        NOTE: elapsed_h is measured from the start of the case to the LAST LABELED FIRING 
+              (in the log: to the start event of the last activity), not to current_time. For it
+              to match the training data, choose_transition must receive the time at which the activity starts.
+        """
         attrs = getattr(case, "attributes", None) or {}
         out: dict[str, Any] = {}
         for c, kind, arg in self._plan:
@@ -304,7 +425,10 @@ class BranchingModelImpl:
 
     # Decisions
     def _dp_vector(self, dp: str, case: Case, st: _CaseState, ctx: dict) -> list[float]:
-        """Probability of every branch of a decision point: from its tree (advanced) or its static probabilities."""
+        """
+        Probability of every branch of a decision point: 
+            from its tree (advanced) or its static probabilities.
+        """
         d = self._dps[dp]
         if d["tree"] is None:
             return d["prior"]
@@ -316,7 +440,9 @@ class BranchingModelImpl:
         return [(leaf["n"] * x + a * q) / (leaf["n"] + a) for x, q in zip(p, d["prior"])] if a > 0 else p
 
     def _groups(self, items: list[Transition]) -> list[list[int]]:
-        """Conflict groups: enabled transitions that share a decision point (directly or through other transitions)."""
+        """
+        Conflict groups: enabled transitions that share a decision point (directly or through other transitions).
+        """
         parent = list(range(len(items)))
         def find(i):
             while parent[i] != i:
@@ -336,8 +462,10 @@ class BranchingModelImpl:
         return sorted(groups.values(), key=lambda g: g[0])
 
     def _group_probs(self, case: Case, st: _CaseState, items: list[Transition], group: list[int], ctx: dict) -> list[float]:
-        """For every decision point, the branch probabilities restricted to the enabled branches and renormalized. A
-        transition that belongs to several decision points gets the product (its guard is a conjunction)."""
+        """
+        For every decision point, the branch probabilities restricted to the enabled branches and renormalized. 
+        A transition that belongs to several decision points gets the product (its guard is a conjunction).
+        """
         w = [1.0] * len(group)
         for dp in {dp for i in group for dp in self._t2dps.get(_name(items[i]), ())}:
             members = [k for k, i in enumerate(group) if dp in self._t2dps.get(_name(items[i]), ())]
@@ -414,7 +542,7 @@ class BranchingModelImpl:
     def sample_attributes(self, case: Case, activity: str, current_time: float) -> dict[str, Any]:
         """sample_attributes
         Samples the event attributes of an execution of an activity from the distributions learned from the log
-        (advanced mode with attributes_json; {} otherwise), keeps them as the last known values of the case (features of
+        (in either mode, when attributes_json is given; {} otherwise), keeps them as the last known values of the case (features of
         the trees) and, if update_case_attributes, writes them in case.attributes.
         -------
         Params:
